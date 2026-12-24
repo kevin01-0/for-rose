@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Rose — After the Rain</title>
+  <meta name="description" content="A little rainy-night apology story made by Kanna for Rose." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="lock-screen.css" />
+</head>
+<body class="app-locked" data-scene="1" data-ending="none">
+  <!-- Persistent Continuous Background Rain Audio (uploaded by user) -->
+  <audio id="rainAudio" src="assets/audio/rain-sound.mp3.mp3" loop preload="auto"></audio>
+
+  <!-- Romantic Digital Password Lock Screen (First Entry Screen) -->
+  <section class="lock-screen" id="lockScreen" aria-label="Password lock screen">
+    <div class="lock-ambient lock-ambient-1" aria-hidden="true"></div>
+    <div class="lock-ambient lock-ambient-2" aria-hidden="true"></div>
+    <div class="lock-ambient lock-ambient-3" aria-hidden="true"></div>
+    <div class="lock-unlock-burst" aria-hidden="true"></div>
+
+    <div class="lock-card">
+      <div class="lock-badge" aria-hidden="true">
+        <svg viewBox="0 0 32 32" class="lock-svg" fill="none">
+          <path
+            class="lock-shackle"
+            d="M11 14V10.5C11 7.46 13.46 5 16.5 5C19.54 5 22 7.46 22 10.5V14"
+            stroke="#ffe4f2"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <rect
+            x="7"
+            y="14"
+            width="19"
+            height="13.5"
+            rx="4"
+            fill="rgba(255, 224, 240, 0.16)"
+            stroke="#ffd8ec"
+            stroke-width="2.1"
+          />
+          <circle cx="16.5" cy="20" r="2" fill="#ffeaf5" />
+          <path d="M16.5 22V24" stroke="#ffeaf5" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h1 class="lock-heading">A Little Surprise for You</h1>
+      <p class="lock-subtitle">For my little princess ♡</p>
+      <p class="lock-hint">A tiny hint: The day my princess came into this beautiful world... 💗</p>
+      <p class="lock-instruction">Enter the secret code ❤️</p>
+
+      <div class="lock-dots" id="lockDots" aria-label="Four-digit password indicator">
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+      </div>
+
+      <p class="lock-status" id="lockStatus" role="status" aria-live="polite"></p>
+
+      <div class="lock-keypad" id="lockKeypad" role="group" aria-label="Numeric keypad">
+        <button class="lock-key" type="button" data-digit="1">1</button>
+        <button class="lock-key" type="button" data-digit="2">2</button>
+        <button class="lock-key" type="button" data-digit="3">3</button>
+        <button class="lock-key" type="button" data-digit="4">4</button>
+        <button class="lock-key" type="button" data-digit="5">5</button>
+        <button class="lock-key" type="button" data-digit="6">6</button>
+        <button class="lock-key" type="button" data-digit="7">7</button>
+        <button class="lock-key" type="button" data-digit="8">8</button>
+        <button class="lock-key" type="button" data-digit="9">9</button>
+        <span class="lock-spacer" aria-hidden="true"></span>
+        <button class="lock-key" type="button" data-digit="0">0</button>
+        <button class="lock-key lock-key-delete" type="button" data-action="delete" aria-label="Delete last digit">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cinematic 3D Glossy Heart Unlock Transition Stage -->
+  <div class="heart-unlock-stage" id="heartUnlockStage" aria-hidden="true" hidden>
+    <canvas class="heart-gl-canvas" id="heartGLCanvas"></canvas>
+    <canvas class="heart-fx-canvas" id="heartFXCanvas"></canvas>
+    <div class="heart-flash" id="heartFlash"></div>
+    <div class="heart-caption-wrap">
+      <p class="heart-caption" id="heartTextPrimary">Unlocked with love ❤️</p>
+      <p class="heart-caption" id="heartTextSecondary">A little world, made just for you...</p>
+    </div>
+  </div>
+
+  <!-- Full-screen movie rain stage -->
+  <div class="stage" id="stage" aria-live="polite" inert>
+    <!-- Dynamic Sky Gradient Layers -->
+    <div class="sky sky-night"></div>
+    <div class="sky sky-lantern"></div>
+    <div class="sky sky-dawn"></div>
+    <div class="sky sky-sunrise"></div>
+    <div class="sky sky-final"></div>
+
+    <!-- Soft clouds + rainbow (visible in finale) -->
+    <div class="rainbow-arc" aria-hidden="true"></div>
+    <div class="sun-glow" aria-hidden="true"></div>
+    <div class="cloud cloud-1" aria-hidden="true"></div>
+    <div class="cloud cloud-2" aria-hidden="true"></div>
+    <div class="cloud cloud-3" aria-hidden="true"></div>
+
+    <!-- Far city silhouette + bokeh lights -->
+    <div class="city-layer" aria-hidden="true">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" class="city-svg">
+        <defs>
+          <linearGradient id="cityFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#17203a" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#0b1020" stop-opacity="0.96" />
+          </linearGradient>
+          <linearGradient id="cityNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#10182d" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#090d1a" stop-opacity="1" />
+          </linearGradient>
+        </defs>
+        <!-- Distant skyline -->
+        <path
+          fill="url(#cityFar)"
+          d="M0,240 L0,165 L52,165 L52,128 L108,128 L108,150 L146,150 L146,96 L198,96 L198,136 L242,136 L242,112 L308,112 L308,148 L368,148 L368,122 L428,122 L428,158 L480,158 L480,104 L535,104 L535,142 L592,142 L592,120 L654,120 L654,154 L710,154 L710,92 L768,92 L768,130 L822,130 L822,114 L890,114 L890,148 L952,148 L952,98 L1010,98 L1010,142 L1068,142 L1068,126 L1132,126 L1132,160 L1188,160 L1188,108 L1254,108 L1254,144 L1320,144 L1320,118 L1384,118 L1384,156 L1440,156 L1440,240 Z"
+        />
+        <!-- Soft glowing distant windows -->
+        <g class="city-windows" fill="#ffd99a">
+          <rect x="160" y="114" width="4" height="6" rx="1" opacity="0.55" />
+          <rect x="174" y="128" width="4" height="6" rx="1" opacity="0.4" />
+          <rect x="182" y="114" width="4" height="6" rx="1" opacity="0.32" />
+          <rect x="260" y="126" width="5" height="6" rx="1" opacity="0.45" />
+          <rect x="278" y="138" width="4" height="5" rx="1" opacity="0.55" />
+          <rect x="494" y="122" width="4" height="6" rx="1" opacity="0.6" />
+          <rect x="510" y="136" width="4" height="6" rx="1" opacity="0.35" />
+          <rect x="726" y="110" width="5" height="7" rx="1" opacity="0.55" />
+          <rect x="742" y="124" width="4" height="6" rx="1" opacity="0.38" />
+          <rect x="968" y="118" width="4" height="6" rx="1" opacity="0.5" />
+          <rect x="984" y="130" width="4" height="5" rx="1" opacity="0.4" />
+          <rect x="1206" y="124" width="5" height="6" rx="1" opacity="0.55" />
+          <rect x="1224" y="136" width="4" height="5" rx="1" opacity="0.42" />
+          <rect x="1340" y="134" width="4" height="6" rx="1" opacity="0.48" />
+        </g>
+        <!-- Near silhouettes / soft park hedges -->
+        <path
+          fill="url(#cityNear)"
+          d="M0,240 L0,192 Q50,162 110,188 Q170,152 240,188 Q315,172 380,196 L380,240 Z"
+        />
+        <path
+          fill="url(#cityNear)"
+          d="M1060,240 L1060,196 Q1140,162 1215,190 Q1290,154 1365,186 Q1410,168 1440,188 L1440,240 Z"
+        />
+        <!-- Distant street fence -->
+        <g stroke="#1b2644" stroke-width="2" opacity="0.65">
+          <line x1="0" y1="205" x2="1440" y2="205" />
+          <line x1="0" y1="219" x2="1440" y2="219" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Wet ground & glowing puddle reflection -->
+    <div class="ground-layer" aria-hidden="true">
+      <div class="sidewalk-edge"></div>
+      <div class="lamp-reflection"></div>
+      <div class="couple-reflection"></div>
+    </div>
+
+    <!-- Streetlamp (left-center warm anime movie lamp) -->
+    <div class="streetlamp" aria-hidden="true">
+      <div class="lamp-cone"></div>
+      <div class="lamp-halo"></div>
+      <svg viewBox="0 0 120 380" class="lamp-svg">
+        <defs>
+          <linearGradient id="poleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#192033" />
+            <stop offset="50%" stop-color="#2c3652" />
+            <stop offset="100%" stop-color="#121828" />
+          </linearGradient>
+          <radialGradient id="bulbGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffdf2" />
+            <stop offset="45%" stop-color="#ffe19e" />
+            <stop offset="100%" stop-color="#ffaa55" stop-opacity="0.2" />
+          </radialGradient>
+        </defs>
+        <!-- Decorative base -->
+        <path d="M28,374 L44,374 L42,326 L30,326 Z" fill="url(#poleGrad)" />
+        <ellipse cx="36" cy="374" rx="16" ry="5" fill="#141a2b" />
+        <!-- Tall pole -->
+        <rect x="32" y="88" width="8" height="242" rx="3" fill="url(#poleGrad)" />
+        <!-- Ornate collar -->
+        <rect x="28" y="138" width="16" height="6" rx="3" fill="#2c3652" />
+        <!-- Curved arm -->
+        <path
+          d="M36,92 C36,52 56,34 86,34 C96,34 100,40 100,50"
+          fill="none"
+          stroke="#252e48"
+          stroke-width="6.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M36,112 C48,92 64,66 78,42"
+          fill="none"
+          stroke="#252e48"
+          stroke-width="3"
+          opacity="0.7"
+        />
+        <!-- Lantern cap -->
+        <path d="M76,56 L100,42 L120,56 L114,61 L82,61 Z" fill="#1b2238" />
+        <circle cx="100" cy="40" r="3.5" fill="#323d5e" />
+        <!-- Glowing lantern glass -->
+        <path d="M84,61 L112,61 L107,84 L89,84 Z" fill="url(#bulbGrad)" class="lamp-glass" />
+        <line x1="91" y1="61" x2="93" y2="84" stroke="#2c354f" stroke-width="1.6" />
+        <line x1="105" y1="61" x2="103" y2="84" stroke="#2c354f" stroke-width="1.6" />
+        <path d="M87,84 L109,84 L104,90 L92,90 Z" fill="#1b2238" />
+      </svg>
+    </div>
+
+    <!-- Cute blooming roses along the streetlamp base (grow in finale) -->
+    <div class="ground-roses" aria-hidden="true">
+      <svg viewBox="0 0 260 90" class="ground-roses-svg">
+        <g class="g-rose g-rose-1">
+          <path d="M45,88 Q42,66 48,46" stroke="#3c7a57" stroke-width="3.2" fill="none" stroke-linecap="round" />
+          <path d="M44,68 Q28,60 24,49 Q38,50 45,62" fill="#469166" />
+          <path d="M46,62 Q62,56 66,44 Q52,46 46,56" fill="#3c7f58" />
+          <g transform="translate(48,44)">
+            <circle r="11" fill="#d92b53" />
+            <circle r="7.5" fill="#ff5479" />
+            <path d="M-4,-1 C-4,-6 4,-6 4,-1 C4,4 -3,5 -6,1" fill="none" stroke="#ffd1dc" stroke-width="1.4" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="g-rose g-rose-2">
+          <path d="M130,88 Q132,58 126,34" stroke="#3c7a57" stroke-width="3.6" fill="none" stroke-linecap="round" />
+          <path d="M129,66 Q110,58 104,44 Q120,46 129,60" fill="#4a996d" />
+          <path d="M129,56 Q148,50 154,36 Q138,38 129,50" fill="#3c7f58" />
+          <g transform="translate(126,32)">
+            <circle r="14" fill="#c91f49" />
+            <circle r="10" fill="#f5426c" />
+            <circle r="6" fill="#ff7b9b" />
+            <path d="M-4,-1 C-4,-6 4,-6 4,-1 C4,3 -2,5 -5,1" fill="none" stroke="#ffe4ec" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+        </g>
+        <g class="g-rose g-rose-3">
+          <path d="M210,88 Q214,68 206,50" stroke="#3c7a57" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M209,70 Q192,62 188,52 Q201,53 209,64" fill="#469166" />
+          <path d="M209,64 Q225,58 228,48 Q216,49 210,58" fill="#3c7f58" />
+          <g transform="translate(206,48)">
+            <circle r="10" fill="#d92b53" />
+            <circle r="6.8" fill="#ff5479" />
+            <path d="M-3,-1 C-3,-5 3,-5 3,-1 C3,3 -2,4 -4,1" fill="none" stroke="#ffd1dc" stroke-width="1.3" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Redesigned Cute Anime Couple Stage (Ghost Girl on LEFT, Boy with Rose on RIGHT) -->
+    <div class="couple-stage" id="coupleStage" aria-hidden="true">
+      <!-- Magical mist/glow between ghost girl & boy -->
+      <div class="meet-glow"></div>
+      <div class="couple-aura"></div>
+      <div class="couple-hearts">
+        <span class="mini-heart h1">♥</span>
+        <span class="mini-heart h2">♥</span>
+        <span class="mini-heart h3">♥</span>
+      </div>
+
+      <!-- GHOST GIRL (LEFT side, facing RIGHT toward the boy) -->
+      <div class="character char-girl" id="charGirl">
+        <!-- Magical floating particles around ghost girl -->
+        <div class="ghost-particles">
+          <span class="g-orb o1"></span>
+          <span class="g-orb o2"></span>
+          <span class="g-orb o3"></span>
+          <span class="g-orb o4"></span>
+          <span class="g-orb o5"></span>
+          <span class="g-orb o6"></span>
+        </div>
+
+        <svg viewBox="0 0 240 330" class="char-svg girl-svg">
+          <defs>
+            <!-- Soft white-blue ethereal glow -->
+            <filter id="ghostGlow" x="-35%" y="-25%" width="170%" height="150%">
+              <feGaussianBlur stdDeviation="5.5" result="blur" />
+              <feColorMatrix
+                in="blur"
+                type="matrix"
+                values="0.82 0 0 0 0.72
+                        0 0.94 0 0 0.88
+                        0 0 1 0 1
+                        0 0 0 0.75 0"
+                result="coloredBlur"
+              />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="ghostHairGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7fcff" stop-opacity="0.96" />
+              <stop offset="48%" stop-color="#c6e8ff" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#87c4ff" stop-opacity="0.22" />
+            </linearGradient>
+            <linearGradient id="ghostDressGrad" x1="0.2" y1="0" x2="0.6" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+              <stop offset="45%" stop-color="#daf1ff" stop-opacity="0.68" />
+              <stop offset="78%" stop-color="#9ad0ff" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#7ebbff" stop-opacity="0.04" />
+            </linearGradient>
+            <linearGradient id="ghostSkinGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f8fdff" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#cce9ff" stop-opacity="0.82" />
+            </linearGradient>
+            <linearGradient id="ghostEdge" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#a6daff" stop-opacity="0.2" />
+            </linearGradient>
+            <radialGradient id="ghostFloorMist" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d8f2ff" stop-opacity="0.52" />
+              <stop offset="60%" stop-color="#9ad0ff" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#9ad0ff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Magical floor mist under floating ghost girl -->
+          <ellipse cx="122" cy="310" rx="56" ry="12" fill="url(#ghostFloorMist)" class="ghost-mist" />
+
+          <!-- Entire ghost girl wrapped in ethereal white-blue glow & gentle float -->
+          <g class="girl-body" filter="url(#ghostGlow)">
+            <!-- Long flowing magical hair (behind, trailing gracefully LEFT) -->
+            <g class="girl-hair-back">
+              <path
+                d="M126,96 C92,98 76,126 68,162 C60,198 38,224 24,254 C46,246 66,232 76,216 C68,242 54,264 38,284 C68,272 90,252 104,226 C112,248 112,262 108,272 C126,258 142,232 146,196 C152,158 148,118 126,96 Z"
+                fill="url(#ghostHairGrad)"
+              />
+              <!-- Luminous hair strands -->
+              <path
+                d="M108,118 C88,150 76,194 42,238"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="2"
+                stroke-linecap="round"
+                opacity="0.55"
+              />
+              <path
+                d="M116,132 C100,174 88,218 62,258"
+                fill="none"
+                stroke="#dff4ff"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                opacity="0.48"
+              />
+            </g>
+
+            <!-- Elegant flowing white-blue translucent dress (sweeping left at hem) -->
+            <g class="ghost-dress">
+              <path
+                d="M118,176 C132,175 144,182 146,196 L150,224 C156,254 158,282 162,306 C148,298 134,306 118,308 C100,310 82,306 64,312 C52,316 36,314 26,308 C54,284 74,256 88,224 C96,204 102,184 118,176 Z"
+                fill="url(#ghostDressGrad)"
+                stroke="url(#ghostEdge)"
+                stroke-width="1.6"
+              />
+              <!-- Soft translucent inner folds -->
+              <path d="M126,190 C122,228 106,268 74,306" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.45" />
+              <path d="M138,194 C140,232 138,270 132,304" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.38" />
+              <path d="M114,200 C102,238 80,276 48,308" fill="none" stroke="#c8ecff" stroke-width="1.5" opacity="0.4" />
+              <!-- Delicate glowing sash at waist -->
+              <path d="M108,214 Q129,220 148,213" fill="none" stroke="#ffffff" stroke-width="2.6" opacity="0.6" stroke-linecap="round" />
+            </g>
+
+            <!-- Delicate slender glowing arm & bangle (facing forward/right) -->
+            <path
+              d="M122,190 C128,210 136,226 144,242"
+              fill="none"
+              stroke="url(#ghostSkinGrad)"
+              stroke-width="10.5"
+              stroke-linecap="round"
+            />
+            <circle cx="145" cy="244" r="5.5" fill="url(#ghostSkinGrad)" />
+            <!-- Glowing bangle matching Reference Image 2 -->
+            <ellipse
+              cx="138"
+              cy="228"
+              rx="6.2"
+              ry="3"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="2"
+              transform="rotate(-24 138 228)"
+              opacity="0.92"
+            />
+
+            <!-- Subtle soft translucent rose when accepted (Scene 3+ bloomed) -->
+            <g class="girl-held-rose" transform="translate(154, 232) rotate(24)">
+              <path d="M0,12 L0,-14" stroke="#53c992" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M0,0 Q8,-4 9,-10 Q2,-7 0,-1" fill="#63dca2" />
+              <circle cx="0" cy="-16" r="8" fill="#e62e5c" />
+              <circle cx="0" cy="-16" r="4.8" fill="#ff6b8f" />
+              <circle cx="1" cy="-17" r="1.8" fill="#ffe4ec" />
+            </g>
+
+            <!-- Neck -->
+            <rect x="122" y="164" width="12" height="16" rx="5" fill="url(#ghostSkinGrad)" />
+
+            <!-- Cute Anime Head (3/4 profile facing RIGHT toward the boy!) -->
+            <g class="girl-head">
+              <!-- Back hair crown -->
+              <path d="M88,128 C90,94 112,80 138,82 C158,84 166,102 162,126 Z" fill="url(#ghostHairGrad)" />
+
+              <!-- Cute anime face facing RIGHT -->
+              <path
+                d="M100,130 C100,104 116,92 138,94 C158,96 168,112 166,136 C164,158 150,172 134,172 C116,172 100,156 100,130 Z"
+                fill="url(#ghostSkinGrad)"
+                stroke="#e8f7ff"
+                stroke-width="1.3"
+              />
+
+              <!-- Soft misty blush -->
+              <ellipse cx="146" cy="148" rx="8" ry="4" fill="#ff9ac0" opacity="0.34" class="girl-blush" />
+              <ellipse cx="122" cy="149" rx="6.5" ry="3.5" fill="#ff9ac0" opacity="0.26" class="girl-blush" />
+
+              <!-- Expressive luminous anime eyes (looking RIGHT at the boy) -->
+              <g class="eyes girl-eyes-open">
+                <!-- Left eye (farther back perspective) -->
+                <ellipse cx="152" cy="134" rx="6.2" ry="8.2" fill="#2c5078" />
+                <ellipse cx="153" cy="136" rx="4.5" ry="5.5" fill="#6fb9f5" />
+                <ellipse cx="153" cy="138" rx="3.2" ry="2.5" fill="#e6f8ff" opacity="0.85" />
+                <circle cx="151" cy="130.5" r="2.2" fill="#ffffff" />
+                <path d="M145,128 Q152,123 159,128" fill="none" stroke="#1f3b5c" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- Right eye (closer) -->
+                <ellipse cx="129" cy="135" rx="7.6" ry="8.8" fill="#2c5078" />
+                <ellipse cx="130.5" cy="137" rx="5.6" ry="6" fill="#6fb9f5" />
+                <ellipse cx="130.5" cy="139.5" rx="4" ry="2.8" fill="#e6f8ff" opacity="0.85" />
+                <circle cx="128" cy="131.5" r="2.9" fill="#ffffff" />
+                <circle cx="133" cy="140" r="1.4" fill="#ffffff" />
+                <path d="M120,129 Q129,123 138,129" fill="none" stroke="#1f3b5c" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M120,129 L116,126" stroke="#1f3b5c" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Peaceful closed eyes (hug / forgiven) -->
+              <g class="eyes girl-eyes-closed">
+                <path d="M121,137 Q129,130 137,137" fill="none" stroke="#2c5078" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M146,136 Q152,130 158,136" fill="none" stroke="#2c5078" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+
+              <!-- Eyebrows -->
+              <g class="girl-brows-shy">
+                <path d="M122,121 L136,119" stroke="#6aa8e0" stroke-width="2" stroke-linecap="round" />
+                <path d="M146,119 L157,121" stroke="#6aa8e0" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+              <g class="girl-brows-happy">
+                <path d="M122,119 Q129,115 137,119" fill="none" stroke="#6aa8e0" stroke-width="2" stroke-linecap="round" />
+                <path d="M146,119 Q152,116 157,119" fill="none" stroke="#6aa8e0" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Cute delicate nose -->
+              <circle cx="144" cy="144" r="1.1" fill="#8bbbe0" />
+
+              <!-- Mouths -->
+              <path d="M138,155 Q143,153.5 147,155" fill="none" stroke="#6a98c4" stroke-width="1.8" stroke-linecap="round" class="girl-mouth-shy" />
+              <path d="M135,153 Q142,160 149,153" fill="none" stroke="#6a98c4" stroke-width="2" stroke-linecap="round" class="girl-mouth-smile" />
+
+              <!-- Front flowing anime bangs & cheek-framing lock -->
+              <path
+                d="M94,138 C90,102 108,82 136,84 C156,85 169,99 168,124 C162,112 156,108 150,118 C147,104 139,102 134,120 C128,104 118,106 114,128 C110,136 106,154 98,166 C94,158 94,148 94,138 Z"
+                fill="url(#ghostHairGrad)"
+                stroke="#ffffff"
+                stroke-width="1.1"
+              />
+              <!-- Glossy ethereal highlight halo -->
+              <path d="M108,100 C124,90 144,90 156,99" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+              <!-- Flowing side strand over shoulder -->
+              <path d="M104,130 C96,158 98,186 110,208 C100,192 94,166 96,140 Z" fill="#ffffff" opacity="0.58" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- BOY (RIGHT side, facing LEFT toward ghost girl, checkered shirt + beige trousers + red rose + hand in pocket) -->
+      <div class="character char-boy" id="charBoy">
+        <svg viewBox="0 0 250 330" class="char-svg boy-svg">
+          <defs>
+            <!-- Dark blue checkered plaid shirt pattern -->
+            <pattern id="bluePlaid" width="16" height="16" patternUnits="userSpaceOnUse">
+              <rect width="16" height="16" fill="#172f5c" />
+              <!-- Vertical bands -->
+              <rect x="0" y="0" width="5" height="16" fill="#0d1d3d" opacity="0.72" />
+              <rect x="9" y="0" width="2" height="16" fill="#3a6bb8" opacity="0.65" />
+              <!-- Horizontal bands -->
+              <rect x="0" y="0" width="16" height="5" fill="#0d1d3d" opacity="0.68" />
+              <rect x="0" y="9" width="16" height="2" fill="#3a6bb8" opacity="0.62" />
+              <!-- Fine bright sky accent thread -->
+              <line x1="10" y1="0" x2="10" y2="16" stroke="#6aa0ee" stroke-width="0.65" opacity="0.55" />
+              <line x1="0" y1="10" x2="16" y2="10" stroke="#6aa0ee" stroke-width="0.65" opacity="0.55" />
+            </pattern>
+            <linearGradient id="boyHairGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#222536" />
+              <stop offset="55%" stop-color="#12141f" />
+              <stop offset="100%" stop-color="#0b0d14" />
+            </linearGradient>
+            <linearGradient id="beigeTrouser" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#dcc6a9" />
+              <stop offset="55%" stop-color="#cbb292" />
+              <stop offset="100%" stop-color="#b49a79" />
+            </linearGradient>
+            <linearGradient id="boySkin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe2cd" />
+              <stop offset="100%" stop-color="#f0c0a2" />
+            </linearGradient>
+          </defs>
+
+          <!-- Shadow beneath feet -->
+          <ellipse cx="146" cy="312" rx="42" ry="8" fill="#050814" opacity="0.58" />
+
+          <!-- Beige Trousers & Cute Sneakers -->
+          <g class="boy-legs">
+            <!-- Back leg (left foot stepped gently forward) -->
+            <path d="M126,238 L146,238 L140,300 L122,300 Z" fill="#bfa686" />
+            <!-- Front leg -->
+            <path d="M144,238 L168,238 L164,302 L144,302 Z" fill="url(#beigeTrouser)" />
+            <!-- Subtle trouser crease -->
+            <line x1="154" y1="246" x2="152" y2="296" stroke="#9d8364" stroke-width="1.2" opacity="0.45" />
+            <!-- Pocket seam on right hip -->
+            <path d="M156,236 Q158,248 167,252" fill="none" stroke="#8a7254" stroke-width="1.6" stroke-linecap="round" />
+
+            <!-- Back sneaker -->
+            <path d="M114,306 C114,297 136,296 142,304 L142,310 L112,310 Z" fill="#cfd6e3" />
+            <path d="M112,309 L142,309" stroke="#8a96ab" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Front sneaker -->
+            <path d="M138,307 C138,298 161,297 167,305 L167,311 L136,311 Z" fill="#f0f4fa" />
+            <path d="M136,310 L167,310" stroke="#9aa6bc" stroke-width="2.6" stroke-linecap="round" />
+          </g>
+
+          <!-- Animated body / breathing group -->
+          <g class="boy-body">
+            <!-- Right arm (behind torso, reaching LEFT to offer Red Rose to the ghost girl!) -->
+            <g class="boy-rose-arm">
+              <!-- Forearm extending out from rolled sleeve -->
+              <path
+                d="M122,196 L84,200"
+                fill="none"
+                stroke="url(#boySkin)"
+                stroke-width="10.5"
+                stroke-linecap="round"
+              />
+              <!-- Checkered rolled-up sleeve -->
+              <path
+                d="M132,188 L106,196"
+                fill="none"
+                stroke="url(#bluePlaid)"
+                stroke-width="17"
+                stroke-linecap="round"
+              />
+              <path d="M105,190 L108,202" stroke="#2d5aa3" stroke-width="3" stroke-linecap="round" />
+              <!-- Red rose held upright toward Ghost Girl -->
+              <g class="held-rose" transform="translate(76, 198) rotate(-14)">
+                <!-- Stem -->
+                <path d="M0,18 L0,-24" stroke="#367a50" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Leaves -->
+                <path d="M0,2 Q-10,-2 -12,-9 Q-4,-7 0,-1" fill="#469e68" />
+                <path d="M0,-2 Q10,-6 11,-13 Q3,-10 0,-4" fill="#3a8557" />
+                <!-- Blooming Red Rose head -->
+                <g class="held-rose-head" transform="translate(0, -26)">
+                  <ellipse cx="0" cy="1" rx="9" ry="10.5" fill="#b3163d" />
+                  <circle cx="-2" cy="-2" r="7" fill="#e62b56" />
+                  <circle cx="2" cy="-1" r="6" fill="#ff4d75" />
+                  <path d="M-3,-2 C-3,-6 3,-6 3,-2 C3,2 -2,3 -4,0" fill="none" stroke="#ffd8e2" stroke-width="1.3" stroke-linecap="round" />
+                </g>
+              </g>
+              <!-- Hand holding stem -->
+              <circle cx="80" cy="199" r="6.8" fill="url(#boySkin)" />
+            </g>
+
+            <!-- Torso: Dark blue checkered shirt -->
+            <path
+              d="M122,184 C126,174 138,170 152,171 C166,172 174,179 175,192 L173,240 C158,244 132,244 120,238 Z"
+              fill="url(#bluePlaid)"
+              stroke="#0f1f3d"
+              stroke-width="1.4"
+            />
+            <!-- Subtle dark side shading -->
+            <path d="M158,174 C170,178 174,186 174,196 L172,238 L156,240 Z" fill="#091224" opacity="0.22" />
+            <!-- White undershirt peeking at collar (matching Reference Image 2!) -->
+            <path d="M132,173 L142,190 L152,173 Z" fill="#f3f6ff" />
+            <!-- Shirt collar flaps -->
+            <path d="M127,174 L138,186 L133,171 Z" fill="#183466" stroke="#0d1d3d" stroke-width="1" />
+            <path d="M154,172 L145,186 L149,171 Z" fill="#1f417d" stroke="#0d1d3d" stroke-width="1" />
+            <!-- Button placket -->
+            <line x1="142" y1="190" x2="140" y2="240" stroke="#0d1c38" stroke-width="1.5" opacity="0.75" />
+            <circle cx="141.5" cy="202" r="1.4" fill="#d9e6ff" opacity="0.8" />
+            <circle cx="141" cy="216" r="1.4" fill="#d9e6ff" opacity="0.8" />
+            <circle cx="140.5" cy="230" r="1.4" fill="#d9e6ff" opacity="0.8" />
+            <!-- Waist / belt peeking -->
+            <path d="M122,238 Q146,244 171,239" fill="none" stroke="#5e4938" stroke-width="3.2" stroke-linecap="round" />
+
+            <!-- Left arm tucked calmly INSIDE his beige trouser pocket! -->
+            <g class="boy-pocket-arm">
+              <path
+                d="M167,184 C178,196 180,214 172,226"
+                fill="none"
+                stroke="url(#bluePlaid)"
+                stroke-width="16"
+                stroke-linecap="round"
+              />
+              <path
+                d="M172,226 L163,246"
+                fill="none"
+                stroke="url(#boySkin)"
+                stroke-width="9.5"
+                stroke-linecap="round"
+              />
+              <!-- Cuff -->
+              <path d="M164,221 L177,228" stroke="#2d5aa3" stroke-width="2.8" stroke-linecap="round" />
+            </g>
+
+            <!-- Neck -->
+            <rect x="137" y="159" width="14" height="17" rx="5" fill="#ebba9b" />
+
+            <!-- Cute Anime Head (3/4 profile facing LEFT toward ghost girl) -->
+            <g class="boy-head">
+              <!-- Ear (right side) -->
+              <ellipse cx="169" cy="136" rx="6.8" ry="8.8" fill="#f0c0a2" />
+              <!-- Back dark messy hair -->
+              <path d="M108,128 C108,90 128,74 156,78 C178,81 184,104 176,138 L166,158 L120,156 Z" fill="#0d0f18" />
+
+              <!-- Anime face shape facing LEFT -->
+              <path
+                d="M108,132 C108,104 122,92 146,92 C166,92 174,108 172,134 C170,158 154,170 136,170 C118,170 108,156 108,132 Z"
+                fill="url(#boySkin)"
+              />
+
+              <!-- Gentle blush -->
+              <ellipse cx="122" cy="148" rx="7.5" ry="4" fill="#ff7d97" opacity="0.28" class="boy-blush" />
+              <ellipse cx="150" cy="148" rx="7.5" ry="4" fill="#ff7d97" opacity="0.28" class="boy-blush" />
+
+              <!-- Gentle emotional anime eyes (looking LEFT at ghost girl) -->
+              <g class="eyes boy-eyes-open">
+                <!-- Far left eye -->
+                <ellipse cx="118" cy="134" rx="6.2" ry="8.2" fill="#181b2c" />
+                <ellipse cx="117" cy="136" rx="4.4" ry="5.2" fill="#3a4c8a" />
+                <circle cx="115.5" cy="130.5" r="2.2" fill="#ffffff" />
+                <path d="M111,128 Q118,123 125,128" fill="none" stroke="#11131f" stroke-width="2.3" stroke-linecap="round" />
+
+                <!-- Near right eye -->
+                <ellipse cx="144" cy="135" rx="7.4" ry="8.6" fill="#181b2c" />
+                <ellipse cx="142.5" cy="137" rx="5.4" ry="5.8" fill="#3a4c8a" />
+                <circle cx="141" cy="131.5" r="2.7" fill="#ffffff" />
+                <circle cx="146" cy="140" r="1.4" fill="#d9e8ff" />
+                <path d="M135,129 Q144,123 153,129" fill="none" stroke="#11131f" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Peaceful closed eyes -->
+              <g class="eyes boy-eyes-closed">
+                <path d="M112,136 Q118,129 124,136" fill="none" stroke="#1d2033" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M136,136 Q144,129 152,136" fill="none" stroke="#1d2033" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Emotional apologetic brows -> happy brows -->
+              <g class="boy-brows-sad">
+                <path d="M112,120 L123,117" stroke="#161824" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M137,117 L151,121" stroke="#161824" stroke-width="2.3" stroke-linecap="round" />
+              </g>
+              <g class="boy-brows-happy">
+                <path d="M112,118 Q118,114 124,118" fill="none" stroke="#161824" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M137,118 Q144,114 152,118" fill="none" stroke="#161824" stroke-width="2.3" stroke-linecap="round" />
+              </g>
+
+              <!-- Cute nose -->
+              <circle cx="127" cy="144" r="1.15" fill="#d99f83" />
+
+              <!-- Mouths -->
+              <path d="M126,156 Q131,153.5 135,156" fill="none" stroke="#a66454" stroke-width="2" stroke-linecap="round" class="boy-mouth-sad" />
+              <path d="M124,154 Q131,161 138,154" fill="none" stroke="#a66454" stroke-width="2.2" stroke-linecap="round" class="boy-mouth-smile" />
+
+              <!-- Black slightly messy anime hair front (facing LEFT) -->
+              <path
+                d="M100,126 C98,86 122,68 154,70 C178,72 190,94 186,126 C181,134 177,140 171,142 C170,124 164,112 156,118 C154,104 146,102 140,122 C136,104 128,104 122,124 C118,108 109,112 104,132 C101,130 100,128 100,126 Z"
+                fill="url(#boyHairGrad)"
+              />
+              <!-- Extra messy top spikes -->
+              <path d="M126,72 Q116,58 108,68 Q118,67 122,74" fill="#171926" />
+              <path d="M144,70 Q152,54 162,64 Q152,64 148,72" fill="#171926" />
+              <!-- Subtle cyan-white rim light from the ghost girl! -->
+              <path d="M108,104 C114,84 134,76 150,79" fill="none" stroke="#b9e2ff" stroke-width="2.4" stroke-linecap="round" opacity="0.52" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Real-time Canvas: Bokeh, Rain streaks, Puddle ripples, Rose petals, White hearts, Sparkles -->
+    <canvas id="rainCanvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle top vignette + controls -->
+    <header class="top-bar">
+      <div class="progress-dots" id="progressDots" aria-label="Story progress">
+        <button class="dot active" data-goto="1" aria-label="Scene 1"></button>
+        <button class="dot" data-goto="2" aria-label="Scene 2"></button>
+        <button class="dot" data-goto="3" aria-label="Scene 3"></button>
+        <button class="dot" data-goto="4" aria-label="Scene 4"></button>
+        <button class="dot" data-goto="5" aria-label="Scene 5"></button>
+        <button class="dot" data-goto="6" aria-label="Scene 6"></button>
+      </div>
+
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle rain sound" aria-pressed="false" title="Toggle rain sound">
+        <span class="sound-icon" id="soundIcon">🔇</span>
+        <span class="sound-label">Rain</span>
+      </button>
+    </header>
+
+    <!-- SCENE 1: Standing in the Rain -->
+    <section class="scene scene-1 active" data-scene-id="1">
+      <div class="scene-content">
+        <p class="eyebrow">A quiet rainy night</p>
+        <h1 class="display-title">Hey Rose...</h1>
+        <p class="subtitle">
+          I know I messed up, and I've been standing out here thinking about how I made you feel.<br />
+          I just want to say sorry — properly.
+        </p>
+        <button class="btn-primary glow-btn" id="btnStart" type="button">
+          I'm listening <span aria-hidden="true">🥺</span>
+        </button>
+        <p class="micro-hint">TAP TO BEGIN</p>
+      </div>
+    </section>
+
+    <!-- SCENE 2: No Excuses (Single Clickable Card Navigation) -->
+    <section class="scene scene-2" data-scene-id="2">
+      <div class="scene-content">
+        <p class="eyebrow">TO YOU, ROSE</p>
+        <h2 class="display-title small">No excuses</h2>
+
+        <button class="glass-card" id="apologyCard" type="button" aria-label="Read next apology note">
+          <span class="card-heart" aria-hidden="true">♥</span>
+          <span class="card-text" id="cardText">
+            I'm sorry — really, truly sorry. Not just to move on quickly, because you deserve a real apology.
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Two Hands Holding Interaction (Exact Pose from Reference Image 3!) -->
+    <section class="scene scene-3" data-scene-id="3">
+      <div class="scene-content">
+        <p class="eyebrow">A ROSE FOR MY ROSE</p>
+        <h2 class="display-title small">For you, Rose</h2>
+        <p class="subtitle tight" id="roseSubtitle">
+          I can't rewind what happened, so let me start with this — something small to remind you how precious you are to me.
+        </p>
+
+        <!-- Circular Press-and-Hold Two Hands Holding Medallion -->
+        <button class="rose-hold-btn" id="roseHoldBtn" type="button" aria-label="Press and hold to join hands">
+          <svg viewBox="0 0 180 180" class="rose-ring-svg">
+            <defs>
+              <linearGradient id="roseStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff4d79" />
+                <stop offset="55%" stop-color="#ff85a2" />
+                <stop offset="100%" stop-color="#ffd29d" />
+              </linearGradient>
+            </defs>
+            <circle cx="90" cy="90" r="78" class="ring-track" />
+            <circle cx="90" cy="90" r="78" class="ring-progress" id="roseRingProgress" />
+          </svg>
+
+          <!-- Heartbeat glow behind joined hands -->
+          <div class="hands-heartbeat-glow" aria-hidden="true"></div>
+
+          <!-- Two Anime Hands Gently Clasping Each Other (Ref Image 3 pose) -->
+          <div class="hands-illustration" id="bloomRose">
+            <svg viewBox="0 0 200 220" class="hands-svg">
+              <defs>
+                <linearGradient id="handSkinBoy" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffe7d6" />
+                  <stop offset="65%" stop-color="#f8cfb5" />
+                  <stop offset="100%" stop-color="#ebb496" />
+                </linearGradient>
+                <linearGradient id="handSkinGirl" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffefe5" />
+                  <stop offset="60%" stop-color="#fbd9c4" />
+                  <stop offset="100%" stop-color="#efb89b" />
+                </linearGradient>
+                <linearGradient id="handHighlight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#ffdcc7" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="handsCircleClip">
+                  <circle cx="100" cy="108" r="94" />
+                </clipPath>
+              </defs>
+
+              <g clip-path="url(#handsCircleClip)">
+                <!-- LEFT WRIST / GIRL'S HAND (extends up-right, palm behind boy's hand) -->
+                <g class="hand-left-group">
+                  <path
+                    d="M28,208 C42,180 56,160 66,144 C70,136 68,128 60,122 C44,104 38,76 48,54 C56,36 74,26 92,28 C108,30 120,40 124,52 L114,126 L94,148 C82,168 68,192 58,214 Z"
+                    fill="url(#handSkinGirl)"
+                    stroke="#8f5748"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Wrist highlight -->
+                  <path d="M40,204 C50,184 58,170 66,158" fill="none" stroke="url(#handHighlight)" stroke-width="5" stroke-linecap="round" />
+                  <!-- Subtle magical ice-blue rim shimmer on girl's wrist -->
+                  <path d="M31,206 C44,180 57,162 66,146" fill="none" stroke="#c8ecff" stroke-width="2" opacity="0.55" stroke-linecap="round" />
+                </g>
+
+                <!-- RIGHT WRIST / BOY'S HAND (extends up-left across girl's wrist) -->
+                <g class="hand-right-group">
+                  <path
+                    d="M174,208 C160,178 148,154 146,130 C158,110 162,88 156,64 C150,42 138,26 122,20 C110,16 100,22 92,34 L72,62 C64,74 62,92 64,114 C64,126 60,138 56,148 C70,152 84,158 96,172 C108,186 118,200 126,214 Z"
+                    fill="url(#handSkinBoy)"
+                    stroke="#8f5748"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Soft palm/wrist shading & highlight -->
+                  <path d="M138,142 C142,162 152,184 166,204" fill="none" stroke="#df9e80" stroke-width="4" opacity="0.35" stroke-linecap="round" />
+                  <path d="M116,156 C126,174 134,192 142,208" fill="none" stroke="url(#handHighlight)" stroke-width="7" stroke-linecap="round" opacity="0.6" />
+
+                  <!-- Boy's thumb wrapping softly over the top-left -->
+                  <g class="thumb-top">
+                    <path
+                      d="M100,26 C112,14 128,12 134,16 C138,20 130,30 118,36 C112,42 106,46 102,42 Z"
+                      fill="url(#handSkinBoy)"
+                      stroke="#8f5748"
+                      stroke-width="3.1"
+                      stroke-linejoin="round"
+                    />
+                    <!-- Thumb highlight -->
+                    <path d="M112,21 Q122,16 129,18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+                  </g>
+
+                  <!-- Delicate knuckle & crease lines on boy's hand -->
+                  <path d="M126,44 Q134,54 138,68" fill="none" stroke="#9e6251" stroke-width="2.2" stroke-linecap="round" opacity="0.7" />
+                  <path d="M136,72 Q144,80 148,92" fill="none" stroke="#9e6251" stroke-width="2.2" stroke-linecap="round" opacity="0.6" />
+                  <path d="M108,34 Q112,46 110,58" fill="none" stroke="#9e6251" stroke-width="2.1" stroke-linecap="round" opacity="0.65" />
+                </g>
+
+                <!-- GIRL'S 4 CURLING FINGERS gripping gently over front-left of boy's hand -->
+                <g class="fingers-front">
+                  <!-- Index finger (top) -->
+                  <path
+                    d="M84,26 C92,20 104,22 110,30 C116,38 110,48 100,48 C90,48 80,40 84,26 Z"
+                    fill="url(#handSkinGirl)"
+                    stroke="#8f5748"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Middle finger -->
+                  <path
+                    d="M66,38 C76,28 88,30 98,42 C108,56 114,68 106,78 C98,86 84,80 74,66 C66,54 62,46 66,38 Z"
+                    fill="url(#handSkinGirl)"
+                    stroke="#8f5748"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M76,48 C82,58 90,68 98,74" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+                  <!-- Ring finger -->
+                  <path
+                    d="M52,58 C60,48 72,52 84,66 C96,80 100,92 92,100 C82,108 68,100 58,86 C50,74 48,66 52,58 Z"
+                    fill="url(#handSkinGirl)"
+                    stroke="#8f5748"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M61,68 C68,78 76,88 84,94" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                  <!-- Pinky finger (bottom) -->
+                  <path
+                    d="M44,82 C52,72 64,76 76,90 C86,102 88,114 78,120 C68,126 56,118 48,106 C42,96 40,88 44,82 Z"
+                    fill="url(#handSkinGirl)"
+                    stroke="#8f5748"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Gentle palm base rounding -->
+                  <path
+                    d="M48,108 C52,118 62,126 76,126 C84,126 88,120 82,116 C68,116 58,110 52,102 Z"
+                    fill="url(#handSkinGirl)"
+                    stroke="#8f5748"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </button>
+
+        <p class="micro-hint" id="roseHint">PRESS &amp; HOLD TO LET IT BLOOM</p>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Under One Umbrella (Quiet Hug) -->
+    <section class="scene scene-4" data-scene-id="4">
+      <div class="scene-content">
+        <p class="eyebrow">OUT OF THE RAIN</p>
+        <h2 class="display-title small">Come closer?</h2>
+        <p class="subtitle tight" id="hugSubtitle">
+          I hate when there's distance between us. Even when I'm at fault, you're still the person I want right beside me.
+        </p>
+
+        <button class="hug-hold-btn" id="hugHoldBtn" type="button" aria-label="Press and hold for a quiet hug">
+          <span class="hug-emoji" aria-hidden="true">🤍</span>
+          <span class="hug-btn-label" id="hugBtnLabel">Hold for a quiet hug</span>
+        </button>
+
+        <div class="hold-bar-wrap" aria-hidden="true">
+          <div class="hold-bar-fill" id="hugBarFill"></div>
+        </div>
+        <p class="micro-hint" id="hugHint">DON'T LET GO</p>
+      </div>
+    </section>
+
+    <!-- SCENE 5: The Letter (Sealed with a Rose Wax Seal) -->
+    <section class="scene scene-5" data-scene-id="5">
+      <div class="scene-content letter-scene-content">
+        <!-- Sealed envelope teaser -->
+        <div class="envelope-wrap" id="envelopeWrap">
+          <p class="eyebrow">ONE LAST THING</p>
+          <h2 class="display-title small">From my heart</h2>
+          <p class="subtitle tight">Tap the rose seal to open my letter for you.</p>
+
+          <button class="envelope-btn" id="openLetterBtn" type="button" aria-label="Open Kanna's letter">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">
+              <span class="seal-rose">🌹</span>
+            </div>
+            <span class="envelope-to">For Rose</span>
+          </button>
+        </div>
+
+        <!-- Open cream lined letter -->
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <div class="letter-torn-top"></div>
+          <div class="letter-inner">
+            <p class="letter-greeting">Dear Rose,</p>
+            <p class="letter-body">
+              I don't even know how to begin, but I want you to know one thing. Hurting you was my mistake. Not talking to you, avoiding you and making you feel ignored were all things I should never have done. You never deserved any of that. I'm truly, deeply sorry. ❤️
+            </p>
+            <p class="letter-body">
+              You mean so much to me, Rose. Maybe I haven't always expressed it properly, but that doesn't make it okay for me to ignore your feelings. Instead of making you feel special, I ended up hurting you. And honestly, I regret that more than words can explain.
+            </p>
+            <p class="letter-body">
+              I promise I won't avoid you when things get difficult anymore. I'll talk to you, listen to you and try to understand your feelings. I don't want my silence to hurt you ever again.
+            </p>
+            <p class="letter-body">
+              I don't want to walk away from you. Even when we have misunderstandings or problems, I want us to talk things through instead of staying away from each other. I want to be there, understand you and make our bond even more beautiful.
+            </p>
+            <p class="letter-body">
+              I know saying sorry cannot erase the pain I've caused. I'm not expecting you to forget everything immediately. I just hope you give me one chance to prove through my actions that I can change and treat you the way you deserve.
+            </p>
+            <p class="letter-body">
+              I want to see your smile again, share little moments with you, talk about silly things and create beautiful memories together. More than anything, I don't want to be the reason you feel hurt again.
+            </p>
+            <p class="letter-body letter-final-highlight">
+              I'm truly sorry, Rose. I miss you, and I don't want to lose you. I want to make things right. ❤️
+            </p>
+            <div class="letter-sign">
+              <span class="sign-label">ALWAYS YOURS</span>
+              <span class="sign-name">Kanna ♡</span>
+            </div>
+          </div>
+          <button class="btn-warm letter-next-btn" id="btnLetterNext" type="button">
+            Okay... 🤍
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCENE 6: After the Rain (Zero-Pressure Finale) -->
+    <section class="scene scene-6" data-scene-id="6">
+      <div class="scene-content">
+        <div class="finale-icon" id="finaleIcon" aria-hidden="true">🌦️</div>
+        <h2 class="display-title small" id="finaleTitle">That's all of it</h2>
+        <p class="subtitle" id="finaleText">
+          No pressure at all, Rose. Take whatever time you need —<br />
+          I'll still be right here.
+        </p>
+
+        <div class="finale-actions" id="finaleActions">
+          <button class="btn-warm glow-warm" id="btnForgive" type="button">
+            I forgive you ❤️
+          </button>
+          <button class="btn-ghost" id="btnNeedTime" type="button">
+            I need a little time
+          </button>
+        </div>
+
+        <button class="btn-replay" id="btnReplay" type="button" hidden>
+          ↺ Replay our rainy night
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 7: New Final Romantic Message Page ("One Last Thing... 💗") -->
+    <section class="scene scene-7" data-scene-id="7">
+      <div class="scene-content final-scene-content">
+        <div class="final-glass-card">
+          <h2 class="final-card-heading">One Last Thing... 💗</h2>
+          <p class="final-card-message">
+            I may not always find the perfect words, but I hope you know that you mean a lot to me. Whenever you feel like talking, I'll be right here. ❤️
+          </p>
+          <a
+            class="btn-text-me"
+            id="btnTextMe"
+            href="https://wa.me/919487229487"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Text me ♡</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="heart-unlock.js"></script>
+  <script src="lock-screen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

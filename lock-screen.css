@@ -1,0 +1,561 @@
+/* ============================================================
+   Romantic Digital Password Lock Screen (Separate Component)
+   Matches midnight blue, purple & pink rainy-night theme.
+   Zero photos, zero character images, pure glassmorphism.
+   ============================================================ */
+
+body.app-locked .stage {
+  pointer-events: none;
+  user-select: none;
+}
+
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 22%, rgba(236, 72, 153, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 82% 24%, rgba(168, 85, 247, 0.30) 0%, transparent 48%),
+    radial-gradient(circle at 50% 84%, rgba(124, 130, 242, 0.22) 0%, transparent 48%),
+    linear-gradient(165deg, #0b1026 0%, #191a3d 42%, #2f1d4e 76%, #14122d 100%);
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.9s ease;
+}
+
+.lock-screen.is-unlocked {
+  opacity: 0;
+  transform: scale(1.045);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Soft ambient CSS-only drifting glows (no images!) */
+.lock-ambient {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(54px);
+  pointer-events: none;
+  opacity: 0.55;
+  animation: lockAuraDrift 9s ease-in-out infinite alternate;
+}
+
+.lock-ambient-1 {
+  width: 280px;
+  height: 280px;
+  top: -60px;
+  left: -70px;
+  background: rgba(236, 72, 153, 0.42);
+}
+
+.lock-ambient-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -80px;
+  right: -70px;
+  background: rgba(168, 85, 247, 0.42);
+  animation-delay: 2.2s;
+}
+
+.lock-ambient-3 {
+  width: 210px;
+  height: 210px;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(140, 120, 240, 0.24);
+  animation-delay: 1.1s;
+}
+
+@keyframes lockAuraDrift {
+  from { transform: translateY(0) scale(0.94); opacity: 0.46; }
+  to { transform: translateY(-18px) scale(1.08); opacity: 0.7; }
+}
+
+/* Radiant pink/purple unlock burst behind card */
+.lock-unlock-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  transform: translate(-50%, -50%) scale(0.4);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 236, 0.75) 0%,
+    rgba(236, 72, 153, 0.52) 32%,
+    rgba(168, 85, 247, 0.32) 60%,
+    transparent 78%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+
+.lock-screen.is-unlocking .lock-unlock-burst {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(6.2);
+}
+
+/* Centered Glass Card */
+.lock-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 392px;
+  padding: 28px 24px 26px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    155deg,
+    rgba(28, 28, 62, 0.62) 0%,
+    rgba(48, 26, 72, 0.50) 55%,
+    rgba(20, 20, 48, 0.66) 100%
+  );
+  border: 1px solid rgba(255, 198, 228, 0.24);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 26px 70px rgba(6, 6, 20, 0.62),
+    0 0 42px rgba(168, 85, 247, 0.20),
+    0 0 60px rgba(236, 72, 153, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: border-color 0.45s ease, box-shadow 0.55s ease, transform 0.5s ease;
+}
+
+.lock-screen.is-unlocking .lock-card {
+  border-color: rgba(255, 204, 232, 0.72);
+  box-shadow:
+    0 26px 70px rgba(6, 6, 20, 0.56),
+    0 0 62px rgba(236, 72, 153, 0.52),
+    0 0 96px rgba(168, 85, 247, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transform: scale(1.02);
+}
+
+/* Digital Animated Padlock Icon */
+.lock-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  margin-bottom: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(236, 72, 153, 0.24), rgba(168, 85, 247, 0.24));
+  border: 1px solid rgba(255, 204, 230, 0.36);
+  box-shadow: 0 0 24px rgba(236, 72, 153, 0.28);
+  transition: box-shadow 0.5s ease, transform 0.5s ease, background 0.5s ease;
+}
+
+.lock-screen.is-unlocking .lock-badge {
+  background: linear-gradient(145deg, rgba(236, 72, 153, 0.52), rgba(168, 85, 247, 0.52));
+  box-shadow: 0 0 38px rgba(255, 132, 192, 0.75);
+  transform: scale(1.1);
+}
+
+.lock-svg {
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+}
+
+.lock-shackle {
+  transform-origin: 20px 14px;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lock-screen.is-unlocking .lock-shackle {
+  transform: translateY(-4.5px) rotate(22deg);
+}
+
+/* Exact Ordered Typography */
+.lock-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.88rem, 6.4vw, 2.3rem);
+  line-height: 1.08;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(236, 72, 153, 0.35);
+  margin-bottom: 6px;
+}
+
+.lock-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(246, 232, 255, 0.90);
+  margin-bottom: 10px;
+}
+
+.lock-hint {
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: rgba(255, 212, 232, 0.92);
+  text-shadow: 0 0 12px rgba(244, 114, 182, 0.55);
+  max-width: 310px;
+  margin-bottom: 14px;
+}
+
+.lock-instruction {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(235, 230, 255, 0.80);
+  margin-bottom: 12px;
+}
+
+/* Four Hidden Password Indicators */
+.lock-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.lock-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 206, 232, 0.52);
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.lock-dot.filled {
+  background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+  border-color: #ffe4f2;
+  transform: scale(1.22);
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.78), 0 0 22px rgba(192, 132, 252, 0.45);
+}
+
+.lock-dot.error {
+  background: rgba(255, 92, 122, 0.78);
+  border-color: #ffb4c4;
+  box-shadow: 0 0 14px rgba(255, 92, 122, 0.7);
+}
+
+.lock-dot.success {
+  background: linear-gradient(135deg, #ff96c8 0%, #d8b4fe 100%);
+  border-color: #ffffff;
+  transform: scale(1.3);
+  box-shadow: 0 0 18px rgba(255, 174, 218, 0.92);
+}
+
+/* Status feedback line (error / unlock message) */
+.lock-status {
+  min-height: 22px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 214, 232, 0.95);
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.28s ease, color 0.28s ease;
+}
+
+.lock-status.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lock-status.error {
+  color: #ff9eb5;
+  text-shadow: 0 0 12px rgba(255, 96, 132, 0.45);
+}
+
+.lock-status.success {
+  color: #fff2fa;
+  font-size: 0.94rem;
+  text-shadow: 0 0 16px rgba(244, 114, 182, 0.75);
+}
+
+/* Numeric Keypad Grid */
+.lock-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 66px);
+  gap: 12px 18px;
+  justify-content: center;
+}
+
+.lock-spacer {
+  width: 66px;
+  height: 66px;
+}
+
+.lock-key {
+  position: relative;
+  overflow: hidden;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 1.42rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 214, 238, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(8, 8, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  touch-action: manipulation;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.25s ease;
+}
+
+.lock-key:hover {
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(255, 198, 228, 0.48);
+  box-shadow: 0 10px 26px rgba(8, 8, 24, 0.4), 0 0 22px rgba(236, 72, 153, 0.28);
+}
+
+.lock-key:active,
+.lock-key.is-pressed {
+  transform: scale(0.9);
+  background: linear-gradient(145deg, rgba(236, 72, 153, 0.36), rgba(168, 85, 247, 0.36));
+  border-color: rgba(255, 220, 240, 0.72);
+  box-shadow: 0 0 26px rgba(244, 114, 182, 0.56), 0 0 38px rgba(168, 85, 247, 0.38);
+}
+
+.lock-key-delete {
+  font-size: 1.2rem;
+  color: rgba(255, 220, 238, 0.92);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Soft Ripple Effect */
+.key-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 200, 230, 0.65) 0%, rgba(192, 132, 252, 0.28) 65%, transparent 100%);
+  animation: keyRippleAnim 0.55s ease-out forwards;
+}
+
+@keyframes keyRippleAnim {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Gentle Shake on Incorrect Password */
+.is-shaking {
+  animation: keypadShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes keypadShake {
+  0%, 100% { transform: translateX(0); }
+  16% { transform: translateX(-10px); }
+  32% { transform: translateX(9px); }
+  48% { transform: translateX(-7px); }
+  64% { transform: translateX(6px); }
+  80% { transform: translateX(-3px); }
+}
+
+/* Responsive polish for smaller phones (iPhone SE, compact Androids) */
+@media (max-width: 390px) {
+  .lock-card {
+    padding: 22px 18px 20px;
+    border-radius: 26px;
+  }
+  .lock-badge {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+  }
+  .lock-keypad {
+    grid-template-columns: repeat(3, 58px);
+    gap: 10px 14px;
+  }
+  .lock-spacer,
+  .lock-key {
+    width: 58px;
+    height: 58px;
+  }
+  .lock-key {
+    font-size: 1.28rem;
+  }
+}
+
+@media (max-height: 670px) {
+  .lock-card {
+    padding: 18px 18px 16px;
+  }
+  .lock-badge {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 8px;
+  }
+  .lock-hint {
+    margin-bottom: 8px;
+  }
+  .lock-instruction {
+    margin-bottom: 8px;
+  }
+  .lock-status {
+    min-height: 18px;
+    margin-bottom: 8px;
+  }
+  .lock-keypad {
+    grid-template-columns: repeat(3, 54px);
+    gap: 8px 14px;
+  }
+  .lock-spacer,
+  .lock-key {
+    width: 54px;
+    height: 54px;
+  }
+  .lock-key {
+    font-size: 1.22rem;
+  }
+}
+
+/* ============================================================
+   Cinematic 3D Heart Unlock Overlay Stage
+   ============================================================ */
+.heart-unlock-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: clamp(56px, 12vh, 118px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(168, 42, 134, 0.28) 0%, rgba(42, 16, 72, 0.85) 48%, rgba(8, 7, 24, 0.98) 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+}
+
+.heart-unlock-stage.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.heart-unlock-stage.is-fading {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
+}
+
+.heart-gl-canvas,
+.heart-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart-gl-canvas { z-index: 1; }
+.heart-fx-canvas { z-index: 2; }
+
+/* Soft pink-white magical light burst during heart explosion */
+.heart-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 242, 250, 0.92) 0%,
+    rgba(255, 138, 202, 0.62) 28%,
+    rgba(168, 85, 247, 0.28) 56%,
+    transparent 82%
+  );
+  opacity: 0;
+  transform: scale(0.45);
+}
+
+.heart-flash.burst {
+  animation: magicalLightBurst 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes magicalLightBurst {
+  0% { opacity: 0; transform: scale(0.4); }
+  28% { opacity: 0.92; transform: scale(1.25); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+/* Elegant centered softly glowing caption area */
+.heart-caption-wrap {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 540px;
+  min-height: 54px;
+  padding: 0 22px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.heart-caption {
+  grid-area: 1 / 1;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.55rem, 4.8vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #fff6fb;
+  text-shadow:
+    0 0 18px rgba(255, 118, 188, 0.78),
+    0 0 36px rgba(168, 85, 247, 0.56),
+    0 4px 18px rgba(12, 6, 26, 0.65);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.heart-caption.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Respect reduced motion cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .lock-ambient,
+  .is-shaking,
+  .key-ripple,
+  .heart-flash.burst {
+    animation: none !important;
+  }
+  .lock-shackle,
+  .lock-screen,
+  .heart-unlock-stage,
+  .heart-caption {
+    transition-duration: 0.35s !important;
+  }
+}

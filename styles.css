@@ -1,0 +1,1614 @@
+/* ============================================================
+   For Rose — After the Rain
+   Cinematic anime movie-rain palette, Ghost Girl & Boy,
+   Two Hands Holding animation & Final Romantic WhatsApp Card
+   ============================================================ */
+
+:root {
+  --boy-step: 0;
+  --rose-bloom: 0;
+  --hug-progress: 0;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-main: #f8f6ff;
+  --text-soft: rgba(235, 232, 255, 0.78);
+  --text-muted: rgba(214, 212, 240, 0.56);
+
+  --glass-bg: rgba(26, 33, 62, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --rose-main: #ff4d79;
+  --rose-deep: #c91f49;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1226;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button, a {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #ffd2a1;
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   Stage & Dynamic Movie Sky Layers
+   ============================================================ */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.6s ease;
+  pointer-events: none;
+}
+
+.sky-night {
+  background:
+    radial-gradient(circle at 26% 62%, rgba(255, 198, 128, 0.16) 0%, rgba(255, 198, 128, 0) 42%),
+    radial-gradient(circle at 75% 22%, rgba(126, 118, 224, 0.24) 0%, rgba(126, 118, 224, 0) 52%),
+    linear-gradient(180deg, #0d1328 0%, #1c2447 46%, #2f335c 76%, #1f223d 100%);
+  opacity: 1;
+}
+
+.sky-lantern {
+  background:
+    radial-gradient(circle at 46% 62%, rgba(255, 191, 120, 0.24) 0%, rgba(255, 191, 120, 0) 48%),
+    radial-gradient(circle at 60% 35%, rgba(235, 112, 160, 0.2) 0%, rgba(235, 112, 160, 0) 52%),
+    linear-gradient(180deg, #161a36 0%, #2a2854 46%, #4a345c 78%, #28203c 100%);
+  opacity: 0;
+}
+
+.sky-dawn {
+  background:
+    radial-gradient(circle at 50% 68%, rgba(255, 180, 140, 0.34) 0%, rgba(255, 180, 140, 0) 52%),
+    radial-gradient(circle at 50% 28%, rgba(164, 122, 204, 0.24) 0%, rgba(164, 122, 204, 0) 60%),
+    linear-gradient(180deg, #27224d 0%, #4b386b 42%, #8b5170 76%, #412b49 100%);
+  opacity: 0;
+}
+
+.sky-sunrise {
+  background:
+    radial-gradient(circle at 50% 64%, rgba(255, 226, 154, 0.65) 0%, rgba(255, 164, 130, 0.3) 34%, transparent 66%),
+    linear-gradient(180deg, #3c4f8f 0%, #7d6fa8 34%, #e5938d 66%, #ffd29d 88%, #4d354f 100%);
+  opacity: 0;
+}
+
+/* Scene 7: Midnight blue, pink & purple romantic night gradient */
+.sky-final {
+  background:
+    radial-gradient(circle at 24% 26%, rgba(236, 72, 153, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 78% 30%, rgba(168, 85, 247, 0.34) 0%, transparent 52%),
+    radial-gradient(circle at 50% 72%, rgba(145, 210, 255, 0.22) 0%, transparent 46%),
+    linear-gradient(180deg, #0d1230 0%, #24194a 42%, #4a235a 74%, #261438 100%);
+  opacity: 0;
+}
+
+body[data-scene="3"] .sky-lantern,
+body[data-scene="4"] .sky-lantern { opacity: 1; }
+body[data-scene="5"] .sky-dawn { opacity: 1; }
+body[data-scene="6"] .sky-dawn { opacity: 0.6; }
+body[data-scene="6"] .sky-sunrise { opacity: 0.85; }
+body[data-scene="7"] .sky-final { opacity: 1; }
+
+/* Rainbow & sun glow (Scene 6 finale) */
+.rainbow-arc {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: min(860px, 135vw);
+  height: min(430px, 68vw);
+  transform: translateX(-50%) scale(0.95);
+  border-radius: 999px 999px 0 0;
+  background: radial-gradient(
+    circle at 50% 100%,
+    transparent 56%,
+    rgba(130, 175, 255, 0.22) 59%,
+    rgba(145, 232, 198, 0.2) 62%,
+    rgba(255, 238, 156, 0.22) 65%,
+    rgba(255, 180, 140, 0.22) 68%,
+    rgba(255, 128, 164, 0.22) 71%,
+    transparent 75%
+  );
+  filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2.2s ease, transform 2.2s ease;
+}
+
+body[data-scene="6"] .rainbow-arc {
+  opacity: 0.55;
+  transform: translateX(-50%) scale(1);
+}
+
+.sun-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 320px;
+  height: 320px;
+  transform: translateX(-50%) translateY(40%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 204, 0.85) 0%, rgba(255, 195, 138, 0.35) 38%, transparent 72%);
+  filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease, transform 2.2s ease;
+}
+
+body[data-scene="6"] .sun-glow {
+  opacity: 0.65;
+  transform: translateX(-50%) translateY(20%);
+}
+
+/* Soft drifting anime clouds */
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(162, 174, 224, 0.14), rgba(102, 114, 166, 0.04) 70%, transparent 100%);
+  filter: blur(14px);
+  pointer-events: none;
+  transition: transform 2.6s ease, opacity 2s ease;
+}
+.cloud-1 { width: 420px; height: 110px; top: 8%; left: -4%; animation: driftCloud 28s ease-in-out infinite alternate; }
+.cloud-2 { width: 480px; height: 130px; top: 15%; right: -6%; animation: driftCloud 34s ease-in-out infinite alternate-reverse; }
+.cloud-3 { width: 320px; height: 90px; top: 26%; left: 32%; opacity: 0.65; animation: driftCloud 24s ease-in-out infinite alternate; }
+
+body[data-scene="6"] .cloud-1 { transform: translateX(-35%); opacity: 0.4; }
+body[data-scene="6"] .cloud-2 { transform: translateX(35%); opacity: 0.4; }
+body[data-scene="6"] .cloud-3 { opacity: 0.25; }
+
+@keyframes driftCloud {
+  from { margin-left: -18px; }
+  to { margin-left: 18px; }
+}
+
+/* ============================================================
+   City Skyline, Wet Ground, Streetlamp
+   ============================================================ */
+.city-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13%;
+  height: 30%;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 1.5s ease, filter 1.5s ease;
+}
+
+.city-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body[data-scene="6"] .city-layer {
+  opacity: 0.62;
+  filter: brightness(1.18) saturate(0.85);
+}
+body[data-scene="7"] .city-layer {
+  opacity: 0.78;
+}
+
+.ground-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(180deg, #12182d 0%, #0d1224 45%, #070b17 100%);
+  pointer-events: none;
+  transition: background 1.8s ease;
+}
+
+body[data-scene="6"] .ground-layer {
+  background: linear-gradient(180deg, #2d2642 0%, #1c1931 55%, #111022 100%);
+}
+body[data-scene="7"] .ground-layer {
+  background: linear-gradient(180deg, #1d1534 0%, #120d26 52%, #0a0717 100%);
+}
+
+.sidewalk-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 224, 178, 0.35), rgba(168, 218, 255, 0.42), transparent);
+}
+
+.lamp-reflection {
+  position: absolute;
+  top: 6px;
+  left: calc(50% - 170px);
+  width: 180px;
+  height: 90%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 214, 138, 0.36) 0%, rgba(255, 174, 102, 0.14) 42%, transparent 78%);
+  filter: blur(8px);
+  animation: shimmerWater 3.8s ease-in-out infinite alternate;
+}
+
+.couple-reflection {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 75%;
+  background: radial-gradient(ellipse at 36% 10%, rgba(160, 224, 255, 0.28) 0%, rgba(255, 128, 168, 0.16) 44%, transparent 74%);
+  filter: blur(10px);
+}
+
+@keyframes shimmerWater {
+  from { opacity: 0.72; transform: scaleX(0.96); }
+  to { opacity: 1; transform: scaleX(1.06); }
+}
+
+/* Vintage Streetlamp */
+.streetlamp {
+  position: absolute;
+  bottom: 10.5%;
+  left: calc(50% - 242px);
+  width: 102px;
+  height: 292px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lamp-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.lamp-halo {
+  position: absolute;
+  top: 10%;
+  left: 40%;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 168, 0.56) 0%, rgba(255, 180, 96, 0.2) 40%, transparent 72%);
+  transform: translate(-15%, -15%);
+  filter: blur(6px);
+  animation: lampPulse 4.2s ease-in-out infinite alternate;
+}
+
+.lamp-cone {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 230px;
+  height: 280px;
+  background: linear-gradient(180deg, rgba(255, 224, 152, 0.22) 0%, rgba(255, 198, 122, 0.08) 55%, rgba(255, 198, 122, 0) 100%);
+  clip-path: polygon(30% 0%, 48% 0%, 100% 100%, -2% 100%);
+  filter: blur(8px);
+  opacity: 0.85;
+  transition: opacity 1.6s ease;
+}
+
+body[data-scene="6"] .lamp-cone { opacity: 0.35; }
+body[data-scene="6"] .lamp-halo { opacity: 0.5; }
+body[data-scene="7"] .lamp-cone { opacity: 0.65; }
+
+@keyframes lampPulse {
+  from { transform: translate(-15%, -15%) scale(0.96); opacity: 0.82; }
+  to { transform: translate(-15%, -15%) scale(1.06); opacity: 1; }
+}
+
+/* Ground blooming roses beside lamp */
+.ground-roses {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 82px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ground-roses-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.g-rose {
+  transform-origin: center bottom;
+  transform: scale(0.15) translateY(20px);
+  opacity: 0;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1s ease;
+}
+
+body[data-scene="6"] .g-rose,
+body[data-scene="7"] .g-rose {
+  opacity: 0.92;
+  transform: scale(0.92) translateY(0);
+}
+body[data-scene="7"] .g-rose-1 { transition-delay: 0.1s; transform: scale(1) translateY(0); }
+body[data-scene="7"] .g-rose-2 { transition-delay: 0.25s; transform: scale(1.08) translateY(-2px); }
+body[data-scene="7"] .g-rose-3 { transition-delay: 0.4s; transform: scale(0.98) translateY(0); }
+
+/* ============================================================
+   Redesigned Anime Couple Stage (Ghost Girl LEFT, Boy RIGHT)
+   ============================================================ */
+.couple-stage {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 390px;
+  height: 255px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 4;
+  transition: filter 0.9s ease, opacity 0.9s ease, transform 1s ease;
+}
+
+/* Softly dim behind open letter so reading is effortless */
+body[data-scene="5"].letter-open .couple-stage {
+  filter: blur(2.5px) brightness(0.72);
+  opacity: 0.72;
+}
+
+/* Soft cinematic backlight between ghost girl and boy's red rose (Ref Image 2!) */
+.meet-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 46px;
+  width: 190px;
+  height: 190px;
+  transform: translateX(-52%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 246, 255, 0.46) 0%, rgba(138, 204, 255, 0.2) 38%, transparent 72%);
+  filter: blur(14px);
+  animation: meetGlowPulse 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes meetGlowPulse {
+  from { opacity: 0.65; transform: translateX(-52%) scale(0.92); }
+  to { opacity: 1; transform: translateX(-52%) scale(1.1); }
+}
+
+.couple-aura {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: 260px;
+  height: 210px;
+  transform: translateX(-50%) scale(0.75);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 198, 218, 0.46) 0%, rgba(176, 128, 255, 0.24) 45%, transparent 74%);
+  filter: blur(18px);
+  opacity: 0;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+body[data-scene="3"].rose-bloomed .couple-aura {
+  opacity: 0.72;
+  transform: translateX(-50%) scale(1);
+}
+body[data-scene="4"] .couple-aura {
+  opacity: calc(0.28 + var(--hug-progress) * 0.72);
+  transform: translateX(-50%) scale(calc(0.85 + var(--hug-progress) * 0.48));
+}
+body[data-scene="6"] .couple-aura {
+  opacity: 0.72;
+  transform: translateX(-50%) scale(1.1);
+}
+body[data-scene="7"] .couple-aura {
+  opacity: 0.95;
+  transform: translateX(-50%) scale(1.24);
+}
+
+/* Floating mini hearts above couple */
+.couple-hearts {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 60px;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.mini-heart {
+  position: absolute;
+  color: #ff7ea6;
+  font-size: 16px;
+  text-shadow: 0 0 12px rgba(255, 108, 162, 0.82);
+  animation: floatHeart 3s ease-in-out infinite;
+}
+.mini-heart.h1 { left: 26px; top: 20px; font-size: 14px; animation-delay: 0s; }
+.mini-heart.h2 { left: 54px; top: 4px; font-size: 20px; animation-delay: 0.8s; }
+.mini-heart.h3 { left: 82px; top: 22px; font-size: 13px; animation-delay: 1.5s; }
+
+body[data-scene="4"].hug-complete .couple-hearts,
+body[data-scene="7"] .couple-hearts {
+  opacity: 1;
+}
+
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(0) scale(0.92); opacity: 0.75; }
+  50% { transform: translateY(-14px) scale(1.12); opacity: 1; }
+}
+
+.character {
+  position: absolute;
+  bottom: 0;
+  height: 228px;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.char-svg {
+  height: 100%;
+  width: auto;
+  display: block;
+  overflow: visible;
+}
+
+.boy-svg {
+  filter: drop-shadow(0 12px 18px rgba(4, 7, 18, 0.6));
+}
+
+.girl-svg {
+  filter: drop-shadow(0 0 16px rgba(178, 228, 255, 0.55));
+}
+
+/* Ghost girl on LEFT, Boy on RIGHT (matching Reference Image 2!) */
+.char-girl {
+  left: 50%;
+  transform: translateX(-176px);
+  z-index: 4;
+}
+
+.char-boy {
+  left: 50%;
+  transform: translateX(calc(12px - var(--boy-step) * 14px));
+  z-index: 5;
+}
+
+/* Scene 3: Boy gets closer offering his rose to the ghost girl */
+body[data-scene="3"] .char-girl { transform: translateX(-154px); }
+body[data-scene="3"] .char-boy { transform: translateX(-24px); }
+
+/* Scene 4, 5, 6, 7: Close together dead-center! */
+body[data-scene="4"] .char-girl,
+body[data-scene="5"] .char-girl,
+body[data-scene="6"] .char-girl,
+body[data-scene="7"] .char-girl {
+  transform: translateX(-138px);
+}
+body[data-scene="4"] .char-boy,
+body[data-scene="5"] .char-boy,
+body[data-scene="6"] .char-boy,
+body[data-scene="7"] .char-boy {
+  transform: translateX(-46px);
+}
+
+/* Hug complete / Scene 7: Even closer together */
+body[data-scene="4"].hug-complete .char-girl,
+body[data-scene="7"] .char-girl {
+  transform: translateX(-126px);
+}
+body[data-scene="4"].hug-complete .char-boy,
+body[data-scene="7"] .char-boy {
+  transform: translateX(-56px);
+}
+
+/* Magical floating glowing orbs around Ghost Girl */
+.ghost-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.g-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #c6ecff 52%, transparent 100%);
+  box-shadow: 0 0 10px rgba(190, 236, 255, 0.9);
+  animation: ghostOrbFloat 4.2s ease-in-out infinite;
+}
+.g-orb.o1 { width: 6px; height: 6px; left: 22px; top: 52px; animation-delay: 0s; }
+.g-orb.o2 { width: 4.5px; height: 4.5px; left: 48px; top: 18px; animation-delay: 0.9s; }
+.g-orb.o3 { width: 5.5px; height: 5.5px; left: 10px; top: 128px; animation-delay: 1.7s; }
+.g-orb.o4 { width: 4px; height: 4px; right: 24px; top: 68px; animation-delay: 2.3s; }
+.g-orb.o5 { width: 5px; height: 5px; left: 32px; bottom: 52px; animation-delay: 1.2s; }
+.g-orb.o6 { width: 3.5px; height: 3.5px; right: 16px; bottom: 92px; animation-delay: 2.9s; }
+
+@keyframes ghostOrbFloat {
+  0%, 100% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0.45; }
+  50% { transform: translateY(-18px) translateX(6px) scale(1.25); opacity: 1; }
+}
+
+/* Ethereal float for Ghost Girl & gentle breathing for Boy */
+.girl-body {
+  animation: ghostHover 4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.boy-body {
+  animation: breathe 3.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes ghostHover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.4px); }
+}
+
+/* Flowing ghost hair & dress gentle breeze */
+.girl-hair-back {
+  transform-origin: 120px 104px;
+  animation: ghostHairSway 4.4s ease-in-out infinite alternate;
+}
+.ghost-dress {
+  transform-origin: 120px 185px;
+  animation: dressFloat 4.6s ease-in-out infinite alternate;
+}
+
+@keyframes ghostHairSway {
+  from { transform: rotate(-2.5deg) skewX(-1deg); }
+  to { transform: rotate(3.2deg) skewX(2.4deg); }
+}
+
+@keyframes dressFloat {
+  from { transform: skewX(-1deg); }
+  to { transform: skewX(2deg); }
+}
+
+/* Boy's outstretched rose arm subtly rises toward her in Scene 3 */
+.boy-rose-arm {
+  transform-origin: 132px 192px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotate(0deg);
+}
+body[data-scene="3"] .boy-rose-arm { transform: rotate(6deg); }
+body[data-scene="3"].rose-bloomed .boy-rose-arm { transform: rotate(10deg); }
+
+/* Delicate rose in girl's hand after Scene 3 completes */
+.girl-held-rose {
+  opacity: 0;
+  transform: translate(154px, 232px) rotate(24deg) scale(0.2);
+  transform-origin: center;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-scene="3"].rose-bloomed .girl-held-rose,
+body[data-scene="4"] .girl-held-rose,
+body[data-scene="5"] .girl-held-rose,
+body[data-scene="6"] .girl-held-rose,
+body[data-scene="7"] .girl-held-rose {
+  opacity: 0.95;
+  transform: translate(154px, 232px) rotate(24deg) scale(1);
+}
+
+/* Head tilts */
+.boy-head, .girl-head {
+  animation: gentleTilt 5.5s ease-in-out infinite alternate;
+}
+.boy-head { transform-origin: 144px 164px; }
+.girl-head { transform-origin: 128px 164px; animation-delay: 1.2s; }
+
+@keyframes gentleTilt {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(2deg); }
+}
+
+/* Facial expression transitions (Cute anime mood shifts!) */
+.boy-eyes-closed, .boy-brows-happy, .boy-mouth-smile,
+.girl-eyes-closed, .girl-brows-happy, .girl-mouth-smile {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.boy-eyes-open, .boy-brows-sad, .boy-mouth-sad,
+.girl-eyes-open, .girl-brows-shy, .girl-mouth-shy {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+body[data-scene="3"].rose-bloomed .boy-brows-sad,
+body[data-scene="4"] .boy-brows-sad,
+body[data-scene="5"] .boy-brows-sad,
+body[data-scene="6"] .boy-brows-sad,
+body[data-scene="7"] .boy-brows-sad,
+body[data-scene="3"].rose-bloomed .girl-brows-shy,
+body[data-scene="4"] .girl-brows-shy,
+body[data-scene="5"] .girl-brows-shy,
+body[data-scene="6"] .girl-brows-shy,
+body[data-scene="7"] .girl-brows-shy { opacity: 0; }
+
+body[data-scene="3"].rose-bloomed .boy-brows-happy,
+body[data-scene="4"] .boy-brows-happy,
+body[data-scene="5"] .boy-brows-happy,
+body[data-scene="6"] .boy-brows-happy,
+body[data-scene="7"] .boy-brows-happy,
+body[data-scene="3"].rose-bloomed .girl-brows-happy,
+body[data-scene="4"] .girl-brows-happy,
+body[data-scene="5"] .girl-brows-happy,
+body[data-scene="6"] .girl-brows-happy,
+body[data-scene="7"] .girl-brows-happy { opacity: 1; }
+
+body[data-scene="3"].rose-bloomed .boy-mouth-sad,
+body[data-scene="4"] .boy-mouth-sad,
+body[data-scene="5"] .boy-mouth-sad,
+body[data-scene="6"] .boy-mouth-sad,
+body[data-scene="7"] .boy-mouth-sad,
+body[data-scene="3"].rose-bloomed .girl-mouth-shy,
+body[data-scene="4"] .girl-mouth-shy,
+body[data-scene="5"] .girl-mouth-shy,
+body[data-scene="6"] .girl-mouth-shy,
+body[data-scene="7"] .girl-mouth-shy { opacity: 0; }
+
+body[data-scene="3"].rose-bloomed .boy-mouth-smile,
+body[data-scene="4"] .boy-mouth-smile,
+body[data-scene="5"] .boy-mouth-smile,
+body[data-scene="6"] .boy-mouth-smile,
+body[data-scene="7"] .boy-mouth-smile,
+body[data-scene="3"].rose-bloomed .girl-mouth-smile,
+body[data-scene="4"] .girl-mouth-smile,
+body[data-scene="5"] .girl-mouth-smile,
+body[data-scene="6"] .girl-mouth-smile,
+body[data-scene="7"] .girl-mouth-smile { opacity: 1; }
+
+body[data-scene="3"].rose-bloomed .girl-blush,
+body[data-scene="4"] .girl-blush,
+body[data-scene="7"] .girl-blush { opacity: 0.68; }
+body[data-scene="4"] .boy-blush,
+body[data-scene="7"] .boy-blush { opacity: 0.56; }
+
+body[data-scene="4"].hug-holding .boy-eyes-open,
+body[data-scene="4"].hug-complete .boy-eyes-open,
+body[data-scene="4"].hug-holding .girl-eyes-open,
+body[data-scene="4"].hug-complete .girl-eyes-open,
+body[data-scene="7"] .boy-eyes-open,
+body[data-scene="7"] .girl-eyes-open { opacity: 0; }
+
+body[data-scene="4"].hug-holding .boy-eyes-closed,
+body[data-scene="4"].hug-complete .boy-eyes-closed,
+body[data-scene="4"].hug-holding .girl-eyes-closed,
+body[data-scene="4"].hug-complete .girl-eyes-closed,
+body[data-scene="7"] .boy-eyes-closed,
+body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
+
+/* ============================================================
+   Canvas Layer (Rain, Puddles, Petals, White Hearts, Bokeh)
+   ============================================================ */
+#rainCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ============================================================
+   Top Progress Dots & Sound Toggle
+   ============================================================ */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(14, 18, 38, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.dot.active {
+  width: 24px;
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+}
+
+.dot.done {
+  background: rgba(255, 196, 212, 0.72);
+}
+
+.sound-toggle {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(14, 18, 38, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.sound-toggle:hover {
+  background: rgba(34, 42, 78, 0.62);
+}
+.sound-toggle.on {
+  border-color: rgba(255, 178, 202, 0.5);
+  box-shadow: 0 0 16px rgba(255, 128, 168, 0.25);
+}
+
+/* ============================================================
+   Scene Overlays (Anchored cleanly in the upper sky!)
+   ============================================================ */
+.scene {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 66px 22px 270px;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+  pointer-events: none;
+}
+
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scene-content {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 224, 234, 0.76);
+  margin-bottom: 8px;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.7rem, 7.2vw, 4.3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 6px 26px rgba(10, 14, 34, 0.55);
+  margin-bottom: 12px;
+}
+
+.display-title.small {
+  font-size: clamp(2.25rem, 6vw, 3.4rem);
+}
+
+.subtitle {
+  font-size: clamp(0.92rem, 2.3vw, 1.03rem);
+  line-height: 1.6;
+  color: var(--text-soft);
+  max-width: 470px;
+  margin-bottom: 22px;
+  text-shadow: 0 2px 14px rgba(10, 14, 34, 0.55);
+}
+
+.subtitle.tight {
+  margin-bottom: 16px;
+}
+
+.micro-hint {
+  margin-top: 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #6d78e8 0%, #8f5ee0 52%, #e0578d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.glow-btn {
+  box-shadow: 0 8px 28px rgba(162, 102, 232, 0.48), 0 0 42px rgba(242, 114, 178, 0.28);
+}
+
+.btn-primary:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-secondary {
+  margin-top: 16px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #f8f5ff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+
+.btn-warm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff9640 0%, #f5426c 100%);
+  border: 1px solid rgba(255, 240, 224, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.glow-warm {
+  box-shadow: 0 10px 30px rgba(245, 78, 108, 0.48), 0 0 40px rgba(255, 166, 92, 0.28);
+}
+.btn-warm:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.06); }
+.btn-warm:active { transform: scale(0.97); }
+
+.btn-ghost {
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 244, 248, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+
+.btn-replay {
+  margin-top: 18px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  color: rgba(255, 245, 248, 0.88);
+  background: rgba(20, 18, 38, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease;
+}
+.btn-replay:hover { background: rgba(34, 30, 62, 0.56); }
+
+/* ============================================================
+   Scene 2: Glass Confession Card (Single Clickable Card)
+   ============================================================ */
+.glass-card {
+  width: 100%;
+  max-width: 470px;
+  min-height: 112px;
+  margin-top: 10px;
+  padding: 24px 28px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  border: 1px solid rgba(255, 200, 224, 0.26);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 40px rgba(8, 12, 30, 0.42),
+    0 0 26px rgba(255, 118, 166, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  touch-action: manipulation;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-3px) scale(1.012);
+  border-color: rgba(255, 184, 212, 0.56);
+  box-shadow:
+    0 20px 46px rgba(8, 12, 30, 0.48),
+    0 0 36px rgba(255, 112, 162, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.glass-card:active {
+  transform: scale(0.968);
+  border-color: rgba(255, 212, 232, 0.72);
+  box-shadow:
+    0 10px 26px rgba(8, 12, 30, 0.38),
+    0 0 42px rgba(255, 122, 174, 0.38);
+}
+
+.glass-card.is-switching {
+  transform: scale(0.97);
+  border-color: rgba(255, 198, 224, 0.65);
+  box-shadow:
+    0 14px 36px rgba(8, 12, 30, 0.4),
+    0 0 44px rgba(255, 122, 174, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.card-heart {
+  flex-shrink: 0;
+  font-size: 21px;
+  color: #ff6b93;
+  text-shadow: 0 0 14px rgba(255, 92, 138, 0.72);
+  transition: transform 0.3s ease;
+}
+
+.glass-card.is-switching .card-heart {
+  transform: scale(1.22);
+}
+
+.card-text {
+  font-size: clamp(0.96rem, 2.5vw, 1.06rem);
+  line-height: 1.62;
+  color: #fcfaff;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-text.switching {
+  opacity: 0;
+  transform: translateY(7px) scale(0.985);
+}
+
+/* ============================================================
+   Scene 3: Two Hands Holding Circular Press-and-Hold
+   ============================================================ */
+.scene-3 {
+  padding-top: 62px;
+  padding-bottom: 278px;
+}
+
+.rose-hold-btn {
+  position: relative;
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(255, 160, 186, 0.18) 0%, rgba(28, 22, 52, 0.48) 72%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 14px 40px rgba(20, 12, 36, 0.45),
+    0 0 calc(18px + var(--rose-bloom) * 46px) rgba(255, 102, 146, calc(0.18 + var(--rose-bloom) * 0.56));
+  touch-action: none;
+  transition: transform 0.2s ease;
+}
+
+.rose-hold-btn:active { transform: scale(0.96); }
+
+.rose-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  z-index: 3;
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 4;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: url(#roseStroke);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 490.09;
+  stroke-dashoffset: 490.09;
+  filter: drop-shadow(0 0 8px rgba(255, 94, 140, 0.8));
+}
+
+/* Subtle heartbeat-like glowing pulse behind joined hands */
+.hands-heartbeat-glow {
+  position: absolute;
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 140, 178, 0.55) 0%, rgba(255, 198, 220, 0.18) 52%, transparent 74%);
+  opacity: calc(0.12 + var(--rose-bloom) * 0.85);
+  transform: scale(calc(0.82 + var(--rose-bloom) * 0.28));
+  pointer-events: none;
+  z-index: 1;
+}
+
+body[data-scene="3"].hands-holding .hands-heartbeat-glow,
+body[data-scene="3"].rose-bloomed .hands-heartbeat-glow {
+  animation: heartbeatGlow 1.15s ease-in-out infinite;
+}
+
+@keyframes heartbeatGlow {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  18% { transform: scale(1.18); opacity: 1; }
+  36% { transform: scale(1.04); opacity: 0.78; }
+  54% { transform: scale(1.14); opacity: 0.94; }
+}
+
+.hands-illustration {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.hands-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Smooth approach & gentle closing animation driven by --rose-bloom (0 -> 1) */
+.hand-left-group {
+  transform-origin: 48px 180px;
+  transform: translate(
+    calc(-18px * (1 - var(--rose-bloom))),
+    calc(12px * (1 - var(--rose-bloom)))
+  ) rotate(calc(-10deg * (1 - var(--rose-bloom))));
+  transition: transform 0.08s linear;
+}
+
+.hand-right-group {
+  transform-origin: 152px 180px;
+  transform: translate(
+    calc(18px * (1 - var(--rose-bloom))),
+    calc(12px * (1 - var(--rose-bloom)))
+  ) rotate(calc(10deg * (1 - var(--rose-bloom))));
+  transition: transform 0.08s linear;
+}
+
+/* Girl's 4 fingers gently curl inward to clasp boy's hand */
+.fingers-front {
+  transform-origin: 62px 118px;
+  transform: translate(
+    calc(-18px * (1 - var(--rose-bloom))),
+    calc(8px * (1 - var(--rose-bloom)))
+  ) rotate(calc(-14deg * (1 - var(--rose-bloom))));
+  transition: transform 0.08s linear;
+}
+
+/* Boy's thumb rests down softly across top */
+.thumb-top {
+  transform-origin: 118px 36px;
+  transform: rotate(calc(-14deg * (1 - var(--rose-bloom))));
+  transition: transform 0.08s linear;
+}
+
+/* Subtle breathing clasp when fully joined */
+body[data-scene="3"].rose-bloomed .hands-illustration {
+  animation: gentleClasp 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes gentleClasp {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+
+/* ============================================================
+   Scene 4: Quiet Hug Press & Hold
+   ============================================================ */
+.hug-hold-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(142, 108, 224, 0.36);
+  border: 1px solid rgba(255, 220, 238, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(132, 92, 210, 0.32), 0 0 calc(var(--hug-progress) * 44px) rgba(255, 134, 178, 0.58);
+  touch-action: none;
+  transition: transform 0.2s ease, background 0.25s ease;
+}
+
+.hug-hold-btn:active { transform: scale(0.96); background: rgba(188, 102, 184, 0.52); }
+
+.hug-emoji {
+  font-size: 1.18rem;
+  transition: transform 0.25s ease;
+  transform: scale(calc(1 + var(--hug-progress) * 0.32));
+}
+
+.hold-bar-wrap {
+  margin-top: 18px;
+  width: min(280px, 78vw);
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.hold-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b89aff 0%, #ff79a8 65%, #ffd29d 100%);
+  box-shadow: 0 0 12px rgba(255, 138, 178, 0.72);
+}
+
+/* ============================================================
+   Scene 5: Envelope Wax Seal & Open Cream Letter
+   ============================================================ */
+.letter-scene-content { max-width: 560px; }
+.scene-5 { padding-bottom: 180px; }
+body[data-scene="5"].letter-open .scene-5 {
+  padding: 66px 20px 44px;
+}
+
+.envelope-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+body[data-scene="5"].letter-open .envelope-wrap { display: none; }
+
+.envelope-btn {
+  position: relative;
+  width: 248px;
+  height: 158px;
+  margin-top: 6px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fff9f0 0%, #f1e3d3 100%);
+  box-shadow: 0 22px 48px rgba(8, 10, 26, 0.52), 0 0 36px rgba(255, 198, 168, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 22px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.envelope-btn:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 26px 54px rgba(8, 10, 26, 0.58), 0 0 42px rgba(255, 128, 168, 0.34);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  background: linear-gradient(180deg, #efe0ce 0%, #e5d2bc 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(160, 122, 92, 0.25);
+}
+
+.wax-seal {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f0466c 0%, #b5173d 65%, #7e0f2c 100%);
+  box-shadow: 0 6px 16px rgba(126, 15, 44, 0.52), inset 0 2px 4px rgba(255, 200, 212, 0.4);
+  display: grid;
+  place-items: center;
+  animation: sealPulse 2.4s ease-in-out infinite;
+}
+
+.seal-rose { font-size: 21px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
+
+@keyframes sealPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.07); }
+}
+
+.envelope-to {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #5b3b42;
+  letter-spacing: 0.02em;
+}
+
+.letter-paper {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  opacity: 0;
+  transform: translateY(18px) rotate(-0.8deg) scale(0.96);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-scene="5"].letter-open .letter-paper {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0) rotate(-0.8deg) scale(1);
+}
+
+.letter-torn-top {
+  width: 100%;
+  height: 12px;
+  background: #fffcf5;
+  clip-path: polygon(0% 100%, 4% 28%, 9% 88%, 15% 22%, 21% 84%, 27% 18%, 34% 80%, 40% 20%, 47% 86%, 54% 16%, 61% 82%, 68% 24%, 74% 84%, 81% 18%, 87% 82%, 94% 26%, 100% 100%);
+}
+
+.letter-inner {
+  width: 100%;
+  max-height: min(64dvh, 520px);
+  overflow-y: auto;
+  padding: 22px 26px 24px 36px;
+  text-align: left;
+  color: #362c32;
+  background-color: #fffcf5;
+  background-image:
+    linear-gradient(90deg, transparent 22px, rgba(224, 118, 134, 0.34) 22px, rgba(224, 118, 134, 0.34) 23.5px, transparent 23.5px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(162, 174, 204, 0.24) 27px, rgba(162, 174, 204, 0.24) 28px);
+  background-attachment: local;
+  box-shadow: 0 24px 54px rgba(8, 10, 26, 0.56);
+  border-radius: 0 0 8px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(208, 128, 148, 0.45) transparent;
+}
+
+.letter-inner::-webkit-scrollbar {
+  width: 6px;
+}
+.letter-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+.letter-inner::-webkit-scrollbar-thumb {
+  background: rgba(208, 128, 148, 0.45);
+  border-radius: 999px;
+}
+
+.letter-greeting {
+  font-family: var(--font-script);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #2b1d24;
+  margin-bottom: 12px;
+}
+
+.letter-body {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 2.35vw, 1.07rem);
+  line-height: 1.62;
+  color: #3a2e34;
+  margin-bottom: 13px;
+}
+
+.letter-final-highlight {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-left: 3px solid #e04d78;
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 224, 234, 0.48);
+  color: #321d27;
+  font-weight: 600;
+}
+
+.letter-sign {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.sign-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #9e7e86;
+  margin-bottom: 1px;
+}
+
+.sign-name {
+  font-family: var(--font-script);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #d92662;
+  text-shadow: 0 2px 10px rgba(217, 38, 98, 0.2);
+  line-height: 1.05;
+}
+
+.letter-next-btn { margin-top: 16px; transform: rotate(0.8deg); }
+
+/* ============================================================
+   Scene 6: After the Rain Finale
+   ============================================================ */
+.finale-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 6px 18px rgba(255, 210, 130, 0.45));
+  animation: floatIcon 3.2s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ============================================================
+   Scene 7: Final Romantic Glassmorphism Card ("One Last Thing... 💗")
+   ============================================================ */
+.scene-7 {
+  padding: 68px 20px 262px;
+}
+
+.final-scene-content {
+  max-width: 500px;
+}
+
+.final-glass-card {
+  width: 100%;
+  padding: 36px 32px 32px;
+  border-radius: 26px;
+  background: linear-gradient(
+    145deg,
+    rgba(32, 22, 62, 0.56) 0%,
+    rgba(66, 28, 76, 0.46) 55%,
+    rgba(28, 22, 58, 0.58) 100%
+  );
+  border: 1.5px solid rgba(255, 198, 226, 0.38);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 64px rgba(10, 6, 28, 0.62),
+    0 0 42px rgba(236, 72, 153, 0.28),
+    0 0 70px rgba(168, 85, 247, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.9s ease 0.12s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.scene-7.active .final-glass-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.final-card-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.15rem, 6vw, 3rem);
+  line-height: 1.12;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(236, 72, 153, 0.45);
+  margin-bottom: 16px;
+}
+
+.final-card-message {
+  font-size: clamp(0.96rem, 2.5vw, 1.06rem);
+  line-height: 1.72;
+  color: rgba(250, 240, 255, 0.92);
+  max-width: 400px;
+  margin-bottom: 26px;
+}
+
+/* "Text me ♡" direct WhatsApp button — pink/purple gradient, NO WhatsApp logo/icon */
+.btn-text-me {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 14px 40px;
+  border-radius: 999px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ec4899 0%, #c026d3 52%, #a855f7 100%);
+  border: 1px solid rgba(255, 232, 246, 0.45);
+  box-shadow:
+    0 12px 30px rgba(236, 72, 153, 0.45),
+    0 0 36px rgba(168, 85, 247, 0.34);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-text-me:hover {
+  transform: translateY(-2.5px) scale(1.045);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 38px rgba(236, 72, 153, 0.58),
+    0 0 50px rgba(168, 85, 247, 0.48);
+}
+
+.btn-text-me:active {
+  transform: scale(0.96);
+}
+
+/* ============================================================
+   Mobile Responsive Polish
+   ============================================================ */
+@media (max-width: 640px) {
+  .scene { padding: 62px 18px 232px; }
+  .scene-3 { padding: 58px 16px 242px; }
+  .scene-7 { padding: 62px 18px 232px; }
+
+  .streetlamp {
+    left: calc(50% - 178px);
+    width: 86px;
+    height: 250px;
+  }
+
+  .couple-stage {
+    bottom: 5.5%;
+    transform: translateX(-50%) scale(0.86);
+  }
+
+  .rose-hold-btn {
+    width: 144px;
+    height: 144px;
+  }
+  .hands-illustration {
+    width: 120px;
+    height: 120px;
+  }
+
+  .final-glass-card {
+    padding: 28px 22px 26px;
+  }
+
+  .sound-label { display: none; }
+  .sound-toggle { padding: 7px 10px; right: 12px; }
+
+  .letter-inner {
+    padding: 18px 18px 20px 30px;
+    max-height: 64dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-height: 700px) {
+  .scene { padding: 54px 18px 206px; }
+  .scene-3 { padding: 52px 16px 212px; }
+  .scene-7 { padding: 54px 16px 204px; }
+  .couple-stage {
+    transform: translateX(-50%) scale(0.76);
+    bottom: 2.5%;
+  }
+  .streetlamp {
+    height: 220px;
+    bottom: 7%;
+  }
+  .subtitle { margin-bottom: 12px; }
+  .rose-hold-btn {
+    width: 128px;
+    height: 128px;
+  }
+  .hands-illustration {
+    width: 106px;
+    height: 106px;
+  }
+  .final-glass-card {
+    padding: 24px 22px 22px;
+  }
+  .final-card-message {
+    margin-bottom: 18px;
+  }
+}
