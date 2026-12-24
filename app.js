@@ -227,6 +227,188 @@
   });
 
   // ============================================================
+  // Typewriter Text Animation Helpers (All Story Scenes)
+  // ============================================================
+  const TW = window.Typewriter;
+  const DEFAULT_ROSE_SUBTITLE =
+    "I can't rewind what happened, so let me start with this — something small to remind you how precious you are to me.";
+  const BLOOMED_ROSE_SUBTITLE =
+    "Just like you, Rose — soft, rare, and worth waiting through the rain for.";
+  const DEFAULT_HUG_SUBTITLE =
+    "I hate when there's distance between us. Even when I'm at fault, you're still the person I want right beside me.";
+  const COMPLETE_HUG_SUBTITLE =
+    "Thank you for staying under the umbrella with me, Rose.";
+  const DEFAULT_FINALE_TITLE = "That's all of it";
+  const DEFAULT_FINALE_HTML =
+    "No pressure at all, Rose. Take whatever time you need —<br />I'll still be right here.";
+
+  const scene1El = document.querySelector('.scene-1');
+  const scene2El = document.querySelector('.scene-2');
+  const scene3El = document.querySelector('.scene-3');
+  const scene4El = document.querySelector('.scene-4');
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const letterInner = letterPaper ? letterPaper.querySelector('.letter-inner') : null;
+  const scene7El = document.querySelector('.scene-7');
+
+  let letterTypingActive = false;
+  let letterTypingDone = false;
+  let hasPlayedInitialScene1 = false;
+
+  function playSceneTypewriter(num) {
+    if (!TW) return;
+    TW.cancelSequence('scene');
+
+    if (num === 1 && scene1El) {
+      hasPlayedInitialScene1 = true;
+      TW.sequence(
+        'scene',
+        [
+          { el: scene1El.querySelector('.eyebrow'), speed: 28, afterGap: 90 },
+          { el: scene1El.querySelector('.display-title'), speed: 58, afterGap: 110 },
+          { el: scene1El.querySelector('.subtitle'), speed: 18, pauseScale: 0.7, keepCursorMs: 520 }
+        ],
+        { startDelay: 180, prepareAll: true }
+      );
+    } else if (num === 2 && scene2El) {
+      TW.sequence(
+        'scene',
+        [
+          { el: scene2El.querySelector('.eyebrow'), speed: 26, afterGap: 80 },
+          { el: scene2El.querySelector('.display-title'), speed: 44, afterGap: 120 },
+          { el: cardText, text: APOLOGY_NOTES[state.cardIndex], speed: 20, pauseScale: 0.7, keepCursorMs: 480 }
+        ],
+        { startDelay: 140, prepareAll: true }
+      );
+    } else if (num === 3 && scene3El) {
+      TW.sequence(
+        'scene',
+        [
+          { el: scene3El.querySelector('.eyebrow'), speed: 26, afterGap: 80 },
+          { el: scene3El.querySelector('.display-title'), speed: 44, afterGap: 100 },
+          {
+            el: roseSubtitle,
+            text: state.roseBloomed ? BLOOMED_ROSE_SUBTITLE : DEFAULT_ROSE_SUBTITLE,
+            speed: 19,
+            pauseScale: 0.65,
+            keepCursorMs: 460
+          }
+        ],
+        { startDelay: 140, prepareAll: true }
+      );
+    } else if (num === 4 && scene4El) {
+      TW.sequence(
+        'scene',
+        [
+          { el: scene4El.querySelector('.eyebrow'), speed: 26, afterGap: 80 },
+          { el: scene4El.querySelector('.display-title'), speed: 44, afterGap: 100 },
+          {
+            el: hugSubtitle,
+            text: state.hugComplete ? COMPLETE_HUG_SUBTITLE : DEFAULT_HUG_SUBTITLE,
+            speed: 19,
+            pauseScale: 0.65,
+            keepCursorMs: 460
+          }
+        ],
+        { startDelay: 140, prepareAll: true }
+      );
+    } else if (num === 5 && envelopeWrap && !state.letterOpen) {
+      TW.sequence(
+        'scene',
+        [
+          { el: envelopeWrap.querySelector('.eyebrow'), speed: 26, afterGap: 80 },
+          { el: envelopeWrap.querySelector('.display-title'), speed: 44, afterGap: 100 },
+          { el: envelopeWrap.querySelector('.subtitle'), speed: 22, pauseScale: 0.7, keepCursorMs: 460 }
+        ],
+        { startDelay: 140, prepareAll: true }
+      );
+    } else if (num === 6) {
+      const titleText = state.ending === 'time' ? 'Take your time, Rose' : DEFAULT_FINALE_TITLE;
+      const bodyHtml =
+        state.ending === 'time'
+          ? "I completely understand — no rush at all.<br />Rain or shine, I'll be right here waiting gently for you."
+          : DEFAULT_FINALE_HTML;
+      TW.sequence(
+        'scene',
+        [
+          { el: finaleTitle, text: titleText, speed: 40, afterGap: 110 },
+          { el: finaleText, html: bodyHtml, speed: 20, pauseScale: 0.75, keepCursorMs: 520 }
+        ],
+        { startDelay: 180, prepareAll: true }
+      );
+    } else if (num === 7 && scene7El) {
+      TW.sequence(
+        'scene',
+        [
+          { el: scene7El.querySelector('.final-card-heading'), speed: 42, afterGap: 140 },
+          { el: scene7El.querySelector('.final-card-message'), speed: 21, pauseScale: 0.75, keepCursorMs: 560 }
+        ],
+        { startDelay: 320, prepareAll: true }
+      );
+    }
+  }
+
+  function playLetterTypewriter() {
+    if (!TW || !letterPaper || letterTypingDone) return;
+    letterTypingActive = true;
+    if (letterInner) letterInner.classList.remove('tw-finished');
+
+    const greeting = letterPaper.querySelector('.letter-greeting');
+    const paragraphs = Array.from(letterPaper.querySelectorAll('.letter-body'));
+    const signLabel = letterPaper.querySelector('.sign-label');
+    const signName = letterPaper.querySelector('.sign-name');
+
+    const items = [];
+    if (greeting) items.push({ el: greeting, speed: 42, afterGap: 180 });
+    paragraphs.forEach((p, idx) => {
+      items.push({
+        el: p,
+        speed: 14,
+        pauseScale: 0.55,
+        keepCursorMs: 80,
+        afterGap: idx === paragraphs.length - 1 ? 220 : 140
+      });
+    });
+    if (signLabel) items.push({ el: signLabel, speed: 26, afterGap: 80 });
+    if (signName) items.push({ el: signName, speed: 46, keepCursorMs: 520 });
+
+    TW.sequence('letter', items, {
+      startDelay: 280,
+      prepareAll: true,
+      onDone: () => {
+        letterTypingActive = false;
+        letterTypingDone = true;
+        if (letterInner) letterInner.classList.add('tw-finished');
+      }
+    });
+  }
+
+  function finishLetterImmediately() {
+    if (!TW || !letterTypingActive) return;
+    TW.finishSequence('letter');
+    letterTypingActive = false;
+    letterTypingDone = true;
+    if (letterInner) letterInner.classList.add('tw-finished');
+  }
+
+  if (letterInner) {
+    letterInner.addEventListener('click', () => {
+      if (state.letterOpen && letterTypingActive) {
+        finishLetterImmediately();
+      }
+    });
+  }
+
+  // Start Scene 1 typewriter only once the lock screen + 3D heart reveal finishes
+  window.addEventListener('app:unlocked', () => {
+    if (state.scene === 1 && !hasPlayedInitialScene1) {
+      playSceneTypewriter(1);
+    }
+  });
+  if (!body.classList.contains('app-locked') && state.scene === 1) {
+    playSceneTypewriter(1);
+  }
+
+  // ============================================================
   // Scene Navigation
   // ============================================================
   function clearAutoTimer() {
@@ -239,8 +421,13 @@
   function goToScene(num) {
     clearAutoTimer();
     const clamped = Math.max(1, Math.min(7, num));
+    const prevScene = state.scene;
     state.scene = clamped;
     body.dataset.scene = String(clamped);
+
+    if (TW && prevScene === 5 && clamped !== 5 && letterTypingActive) {
+      finishLetterImmediately();
+    }
 
     scenes.forEach((el) => {
       const id = Number(el.dataset.sceneId);
@@ -273,6 +460,10 @@
       spawnPetalBurst(W * 0.5, H * 0.32, 32);
       spawnSparkleBurst(W * 0.5, H * 0.42, 24);
     }
+
+    if (!body.classList.contains('app-locked') || clamped !== 1) {
+      playSceneTypewriter(clamped);
+    }
   }
 
   // Allow gentle jumping with top dots
@@ -296,13 +487,20 @@
     if (state.cardIndex < APOLOGY_NOTES.length - 1) {
       cardSwitching = true;
       state.cardIndex += 1;
+      if (TW) TW.cancelSequence('scene');
+      if (TW) TW.cancel(cardText);
       apologyCard.classList.add('is-switching');
       cardText.classList.add('switching');
 
       setTimeout(() => {
-        cardText.textContent = APOLOGY_NOTES[state.cardIndex];
+        const nextNote = APOLOGY_NOTES[state.cardIndex];
         cardText.classList.remove('switching');
         apologyCard.classList.remove('is-switching');
+        if (TW) {
+          TW.play(cardText, { text: nextNote, speed: 20, pauseScale: 0.7, keepCursorMs: 420 });
+        } else {
+          cardText.textContent = nextNote;
+        }
         cardSwitching = false;
       }, 250);
 
@@ -361,7 +559,12 @@
     body.classList.remove('hands-holding');
     setRoseProgress(1);
     body.classList.add('rose-bloomed');
-    roseSubtitle.textContent = "Just like you, Rose — soft, rare, and worth waiting through the rain for.";
+    if (TW) {
+      TW.cancelSequence('scene');
+      TW.play(roseSubtitle, { text: BLOOMED_ROSE_SUBTITLE, speed: 14, pauseScale: 0.45, keepCursorMs: 320 });
+    } else {
+      roseSubtitle.textContent = BLOOMED_ROSE_SUBTITLE;
+    }
     roseHint.textContent = 'FOR YOU 🌹';
 
     const rect = roseHoldBtn.getBoundingClientRect();
@@ -371,7 +574,7 @@
     clearAutoTimer();
     state.autoTimer = setTimeout(() => {
       if (state.scene === 3) goToScene(4);
-    }, 1750);
+    }, 1850);
   }
 
   // ============================================================
@@ -418,7 +621,12 @@
     setHugProgress(1);
     body.classList.remove('hug-holding');
     body.classList.add('hug-complete');
-    hugSubtitle.textContent = "Thank you for staying under the umbrella with me, Rose.";
+    if (TW) {
+      TW.cancelSequence('scene');
+      TW.play(hugSubtitle, { text: COMPLETE_HUG_SUBTITLE, speed: 16, pauseScale: 0.45, keepCursorMs: 320 });
+    } else {
+      hugSubtitle.textContent = COMPLETE_HUG_SUBTITLE;
+    }
     hugBtnLabel.textContent = 'Warm & safe 🤍';
     hugHint.textContent = 'I LOVE YOU';
 
@@ -428,7 +636,7 @@
     clearAutoTimer();
     state.autoTimer = setTimeout(() => {
       if (state.scene === 4) goToScene(5);
-    }, 1700);
+    }, 1750);
   }
 
   // ============================================================
@@ -438,12 +646,15 @@
     state.letterOpen = true;
     body.classList.add('letter-open');
     letterPaper.setAttribute('aria-hidden', 'false');
+    if (TW) TW.cancelSequence('scene');
+    playLetterTypewriter();
     const rect = openLetterBtn.getBoundingClientRect();
     spawnPetalBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
     spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
   });
 
   btnLetterNext.addEventListener('click', () => {
+    if (letterTypingActive) finishLetterImmediately();
     spawnPetalBurst(W * 0.5, H * 0.42, 16);
     goToScene(6);
   });
@@ -463,9 +674,26 @@
     targetWeather = { rain: 0.14, petals: 0.65, sparkles: 0.6, bokeh: 0.55, hearts: 0 };
 
     finaleIcon.textContent = '🌹';
-    finaleTitle.textContent = 'Take your time, Rose';
-    finaleText.innerHTML =
-      "I completely understand — no rush at all.<br />Rain or shine, I'll be right here waiting gently for you.";
+    if (TW) {
+      TW.sequence(
+        'scene',
+        [
+          { el: finaleTitle, text: 'Take your time, Rose', speed: 36, afterGap: 100 },
+          {
+            el: finaleText,
+            html: "I completely understand — no rush at all.<br />Rain or shine, I'll be right here waiting gently for you.",
+            speed: 20,
+            pauseScale: 0.7,
+            keepCursorMs: 520
+          }
+        ],
+        { startDelay: 60, prepareAll: true }
+      );
+    } else {
+      finaleTitle.textContent = 'Take your time, Rose';
+      finaleText.innerHTML =
+        "I completely understand — no rush at all.<br />Rain or shine, I'll be right here waiting gently for you.";
+    }
     finaleActions.hidden = true;
     btnReplay.hidden = false;
 
@@ -473,6 +701,17 @@
   });
 
   btnReplay.addEventListener('click', () => {
+    if (TW) {
+      TW.cancelSequence('scene');
+      TW.cancelSequence('letter');
+      TW.cancel(cardText);
+      TW.cancel(roseSubtitle);
+      TW.cancel(hugSubtitle);
+    }
+    letterTypingActive = false;
+    letterTypingDone = false;
+    if (letterInner) letterInner.classList.remove('tw-finished');
+
     state.cardIndex = 0;
     cardSwitching = false;
     cardText.textContent = APOLOGY_NOTES[0];
@@ -483,16 +722,14 @@
     state.roseHolding = false;
     setRoseProgress(0);
     body.classList.remove('rose-bloomed', 'hands-holding');
-    roseSubtitle.textContent =
-      "I can't rewind what happened, so let me start with this — something small to remind you how precious you are to me.";
+    roseSubtitle.textContent = DEFAULT_ROSE_SUBTITLE;
     roseHint.textContent = 'PRESS & HOLD TO LET IT BLOOM';
 
     state.hugComplete = false;
     state.hugHolding = false;
     setHugProgress(0);
     body.classList.remove('hug-holding', 'hug-complete');
-    hugSubtitle.textContent =
-      "I hate when there's distance between us. Even when I'm at fault, you're still the person I want right beside me.";
+    hugSubtitle.textContent = DEFAULT_HUG_SUBTITLE;
     hugBtnLabel.textContent = 'Hold for a quiet hug';
     hugHint.textContent = "DON'T LET GO";
 
@@ -503,9 +740,8 @@
     state.ending = 'none';
     body.dataset.ending = 'none';
     finaleIcon.textContent = '🌦️';
-    finaleTitle.textContent = "That's all of it";
-    finaleText.innerHTML =
-      "No pressure at all, Rose. Take whatever time you need —<br />I'll still be right here.";
+    finaleTitle.textContent = DEFAULT_FINALE_TITLE;
+    finaleText.innerHTML = DEFAULT_FINALE_HTML;
     finaleActions.hidden = false;
     btnReplay.hidden = true;
 

@@ -531,8 +531,11 @@
     let exploded = false;
     let revealed = false;
 
-    // Show "Unlocked with love ❤️" immediately as the heart begins to grow
+    // Show "Unlocked with love ❤️" immediately with typewriter animation
     textPrimary.classList.add('visible');
+    if (window.Typewriter) {
+      window.Typewriter.play(textPrimary, { speed: 36, delay: 80, keepCursorMs: 420 });
+    }
 
     function frame(now) {
       const elapsed = (now - startTime) / 1000;
@@ -571,7 +574,12 @@
         if (!swappedText) {
           swappedText = true;
           textPrimary.classList.remove('visible');
-          setTimeout(() => textSecondary.classList.add('visible'), 160);
+          setTimeout(() => {
+            textSecondary.classList.add('visible');
+            if (window.Typewriter) {
+              window.Typewriter.play(textSecondary, { speed: 24, keepCursorMs: 300 });
+            }
+          }, 160);
           spawnPulseBurst(24);
         }
         const p = easeInOutQuad((elapsed - 3.45) / 0.9);

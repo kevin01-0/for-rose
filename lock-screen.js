@@ -28,6 +28,24 @@
   document.body.classList.add('app-locked');
   if (stage) stage.setAttribute('inert', '');
 
+  // Typewriter entrance on lock screen text (keypad remains immediately interactive)
+  if (window.Typewriter) {
+    const lockHeading = lockScreen.querySelector('.lock-heading');
+    const lockSubtitle = lockScreen.querySelector('.lock-subtitle');
+    const lockHint = lockScreen.querySelector('.lock-hint');
+    const lockInstruction = lockScreen.querySelector('.lock-instruction');
+    window.Typewriter.sequence(
+      'lock',
+      [
+        { el: lockHeading, speed: 34, afterGap: 90 },
+        { el: lockSubtitle, speed: 28, afterGap: 80 },
+        { el: lockHint, speed: 18, pauseScale: 0.7, afterGap: 80 },
+        { el: lockInstruction, speed: 26, keepCursorMs: 550 }
+      ],
+      { startDelay: 180, prepareAll: true }
+    );
+  }
+
   function updateDots(mode = 'normal') {
     lockDots.forEach((dot, idx) => {
       dot.classList.toggle('filled', idx < entered.length && mode === 'normal');
@@ -37,6 +55,7 @@
   }
 
   function showStatus(text, type = '') {
+    if (window.Typewriter) window.Typewriter.cancel(lockStatus);
     lockStatus.textContent = text;
     lockStatus.className = 'lock-status';
     if (text) {
@@ -72,14 +91,19 @@
   function revealWebsite() {
     if (stage) stage.removeAttribute('inert');
     document.body.classList.remove('app-locked');
+    window.dispatchEvent(new CustomEvent('app:unlocked'));
   }
 
   function handleSuccess() {
     isUnlocked = true;
     isValidating = true;
+    if (window.Typewriter) window.Typewriter.finishSequence('lock');
     updateDots('success');
     lockScreen.classList.add('is-unlocking');
     showStatus('Unlocked with love ❤️', 'success');
+    if (window.Typewriter) {
+      window.Typewriter.play(lockStatus, { text: 'Unlocked with love ❤️', speed: 24, keepCursorMs: 260 });
+    }
 
     // Launch the cinematic 3D glossy heart unlock sequence before revealing the website
     if (typeof window.playHeartUnlock === 'function') {
