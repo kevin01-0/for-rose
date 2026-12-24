@@ -13,14 +13,22 @@
   --font-script: 'Caveat', cursive;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --text-main: #f8f6ff;
-  --text-soft: rgba(235, 232, 255, 0.78);
-  --text-muted: rgba(214, 212, 240, 0.56);
+  /* Unified Romantic Palette */
+  --navy: #17152F;
+  --deep-purple: #30204D;
+  --violet: #7651B5;
+  --rose-pink: #D94C9B;
+  --soft-pink: #F49BC2;
+  --warm-white: #F8EDF5;
 
-  --glass-bg: rgba(26, 33, 62, 0.42);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --rose-main: #ff4d79;
-  --rose-deep: #c91f49;
+  --text-main: var(--warm-white);
+  --text-soft: rgba(248, 237, 245, 0.82);
+  --text-muted: rgba(244, 155, 194, 0.62);
+
+  --glass-bg: rgba(48, 32, 77, 0.48);
+  --glass-border: rgba(217, 76, 155, 0.30);
+  --rose-main: var(--rose-pink);
+  --rose-deep: #A83075;
 }
 
 *, *::before, *::after {
@@ -34,7 +42,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #0c1226;
+  background: var(--navy);
   color: var(--text-main);
   font-family: var(--font-sans);
   user-select: none;
@@ -50,7 +58,7 @@ button, a {
 }
 
 button:focus-visible, a:focus-visible {
-  outline: 2px solid #ffd2a1;
+  outline: 2px solid var(--soft-pink);
   outline-offset: 4px;
 }
 
@@ -78,53 +86,55 @@ button:focus-visible, a:focus-visible {
 
 .sky-night {
   background:
-    radial-gradient(circle at 26% 62%, rgba(255, 198, 128, 0.16) 0%, rgba(255, 198, 128, 0) 42%),
-    radial-gradient(circle at 75% 22%, rgba(126, 118, 224, 0.24) 0%, rgba(126, 118, 224, 0) 52%),
-    linear-gradient(180deg, #0d1328 0%, #1c2447 46%, #2f335c 76%, #1f223d 100%);
+    radial-gradient(circle at 26% 62%, rgba(118, 81, 181, 0.22) 0%, rgba(118, 81, 181, 0) 46%),
+    radial-gradient(circle at 75% 22%, rgba(217, 76, 155, 0.14) 0%, rgba(217, 76, 155, 0) 52%),
+    linear-gradient(180deg, var(--navy) 0%, #201a3e 46%, var(--deep-purple) 78%, #1d1636 100%);
   opacity: 1;
 }
 
 .sky-lantern {
   background:
-    radial-gradient(circle at 46% 62%, rgba(255, 191, 120, 0.24) 0%, rgba(255, 191, 120, 0) 48%),
-    radial-gradient(circle at 60% 35%, rgba(235, 112, 160, 0.2) 0%, rgba(235, 112, 160, 0) 52%),
-    linear-gradient(180deg, #161a36 0%, #2a2854 46%, #4a345c 78%, #28203c 100%);
+    radial-gradient(circle at 46% 62%, rgba(244, 155, 194, 0.16) 0%, rgba(244, 155, 194, 0) 48%),
+    radial-gradient(circle at 60% 34%, rgba(118, 81, 181, 0.26) 0%, rgba(118, 81, 181, 0) 54%),
+    linear-gradient(180deg, #16132c 0%, var(--deep-purple) 48%, #472863 80%, #22173a 100%);
   opacity: 0;
 }
 
 .sky-dawn {
   background:
-    radial-gradient(circle at 50% 68%, rgba(255, 180, 140, 0.34) 0%, rgba(255, 180, 140, 0) 52%),
-    radial-gradient(circle at 50% 28%, rgba(164, 122, 204, 0.24) 0%, rgba(164, 122, 204, 0) 60%),
-    linear-gradient(180deg, #27224d 0%, #4b386b 42%, #8b5170 76%, #412b49 100%);
+    radial-gradient(circle at 50% 66%, rgba(217, 76, 155, 0.22) 0%, rgba(217, 76, 155, 0) 54%),
+    radial-gradient(circle at 50% 24%, rgba(118, 81, 181, 0.26) 0%, rgba(118, 81, 181, 0) 60%),
+    linear-gradient(180deg, var(--navy) 0%, var(--deep-purple) 46%, #4a2a60 78%, #26183d 100%);
   opacity: 0;
 }
 
+/* Scene 6: Lavender, dusty-pink & deep-purple twilight (no harsh orange/yellow) */
 .sky-sunrise {
   background:
-    radial-gradient(circle at 50% 64%, rgba(255, 226, 154, 0.65) 0%, rgba(255, 164, 130, 0.3) 34%, transparent 66%),
-    linear-gradient(180deg, #3c4f8f 0%, #7d6fa8 34%, #e5938d 66%, #ffd29d 88%, #4d354f 100%);
+    radial-gradient(circle at 50% 70%, rgba(244, 155, 194, 0.44) 0%, rgba(217, 76, 155, 0.20) 34%, transparent 66%),
+    radial-gradient(circle at 24% 26%, rgba(118, 81, 181, 0.28) 0%, transparent 52%),
+    linear-gradient(180deg, var(--navy) 0%, #2c204f 28%, #54377c 54%, #9c6196 76%, #d68cb1 88%, #341f4a 100%);
   opacity: 0;
 }
 
-/* Scene 7: Midnight blue, pink & purple romantic night gradient */
+/* Scene 7: Deep midnight-purple romantic night gradient */
 .sky-final {
   background:
-    radial-gradient(circle at 24% 26%, rgba(236, 72, 153, 0.32) 0%, transparent 48%),
-    radial-gradient(circle at 78% 30%, rgba(168, 85, 247, 0.34) 0%, transparent 52%),
-    radial-gradient(circle at 50% 72%, rgba(145, 210, 255, 0.22) 0%, transparent 46%),
-    linear-gradient(180deg, #0d1230 0%, #24194a 42%, #4a235a 74%, #261438 100%);
+    radial-gradient(circle at 24% 28%, rgba(217, 76, 155, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 78% 28%, rgba(118, 81, 181, 0.26) 0%, transparent 52%),
+    radial-gradient(circle at 50% 74%, rgba(244, 155, 194, 0.16) 0%, transparent 46%),
+    linear-gradient(180deg, #131029 0%, var(--navy) 32%, var(--deep-purple) 70%, #1d1433 100%);
   opacity: 0;
 }
 
 body[data-scene="3"] .sky-lantern,
 body[data-scene="4"] .sky-lantern { opacity: 1; }
 body[data-scene="5"] .sky-dawn { opacity: 1; }
-body[data-scene="6"] .sky-dawn { opacity: 0.6; }
-body[data-scene="6"] .sky-sunrise { opacity: 0.85; }
+body[data-scene="6"] .sky-dawn { opacity: 0.45; }
+body[data-scene="6"] .sky-sunrise { opacity: 0.96; }
 body[data-scene="7"] .sky-final { opacity: 1; }
 
-/* Rainbow & sun glow (Scene 6 finale) */
+/* Soft twilight mist arc & warm dusty-pink horizon glow (Scene 6 finale) */
 .rainbow-arc {
   position: absolute;
   left: 50%;
@@ -136,21 +146,20 @@ body[data-scene="7"] .sky-final { opacity: 1; }
   background: radial-gradient(
     circle at 50% 100%,
     transparent 56%,
-    rgba(130, 175, 255, 0.22) 59%,
-    rgba(145, 232, 198, 0.2) 62%,
-    rgba(255, 238, 156, 0.22) 65%,
-    rgba(255, 180, 140, 0.22) 68%,
-    rgba(255, 128, 164, 0.22) 71%,
-    transparent 75%
+    rgba(118, 81, 181, 0.18) 60%,
+    rgba(170, 128, 214, 0.16) 64%,
+    rgba(244, 155, 194, 0.18) 68%,
+    rgba(217, 76, 155, 0.14) 72%,
+    transparent 76%
   );
-  filter: blur(4px);
+  filter: blur(6px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 2.2s ease, transform 2.2s ease;
 }
 
 body[data-scene="6"] .rainbow-arc {
-  opacity: 0.55;
+  opacity: 0.65;
   transform: translateX(-50%) scale(1);
 }
 
@@ -158,20 +167,20 @@ body[data-scene="6"] .rainbow-arc {
   position: absolute;
   left: 50%;
   bottom: 18%;
-  width: 320px;
-  height: 320px;
+  width: 340px;
+  height: 300px;
   transform: translateX(-50%) translateY(40%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 244, 204, 0.85) 0%, rgba(255, 195, 138, 0.35) 38%, transparent 72%);
-  filter: blur(12px);
+  background: radial-gradient(circle, rgba(248, 214, 232, 0.62) 0%, rgba(244, 155, 194, 0.34) 36%, rgba(118, 81, 181, 0.14) 58%, transparent 76%);
+  filter: blur(16px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 2s ease, transform 2.2s ease;
 }
 
 body[data-scene="6"] .sun-glow {
-  opacity: 0.65;
-  transform: translateX(-50%) translateY(20%);
+  opacity: 0.85;
+  transform: translateX(-50%) translateY(22%);
 }
 
 /* Soft drifting anime clouds */
@@ -230,16 +239,16 @@ body[data-scene="7"] .city-layer {
   right: 0;
   bottom: 0;
   height: 16%;
-  background: linear-gradient(180deg, #12182d 0%, #0d1224 45%, #070b17 100%);
+  background: linear-gradient(180deg, #1a1634 0%, var(--navy) 46%, #0f0d22 100%);
   pointer-events: none;
   transition: background 1.8s ease;
 }
 
 body[data-scene="6"] .ground-layer {
-  background: linear-gradient(180deg, #2d2642 0%, #1c1931 55%, #111022 100%);
+  background: linear-gradient(180deg, #2d2049 0%, #1d1536 55%, #120e25 100%);
 }
 body[data-scene="7"] .ground-layer {
-  background: linear-gradient(180deg, #1d1534 0%, #120d26 52%, #0a0717 100%);
+  background: linear-gradient(180deg, #1f1638 0%, #140f2a 52%, #0c091c 100%);
 }
 
 .sidewalk-edge {
@@ -248,7 +257,7 @@ body[data-scene="7"] .ground-layer {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, transparent, rgba(255, 224, 178, 0.35), rgba(168, 218, 255, 0.42), transparent);
+  background: linear-gradient(90deg, transparent, rgba(244, 155, 194, 0.28), rgba(118, 81, 181, 0.36), transparent);
 }
 
 .lamp-reflection {
@@ -749,28 +758,28 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   pointer-events: auto;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(14, 18, 38, 0.34);
+  background: rgba(23, 21, 47, 0.48);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(244, 155, 194, 0.16);
 }
 
 .dot {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(248, 237, 245, 0.28);
   transition: width 0.35s ease, background 0.35s ease;
 }
 
 .dot.active {
   width: 24px;
-  background: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+  background: var(--soft-pink);
+  box-shadow: 0 0 10px rgba(244, 155, 194, 0.52);
 }
 
 .dot.done {
-  background: rgba(255, 196, 212, 0.72);
+  background: rgba(217, 76, 155, 0.66);
 }
 
 .sound-toggle {
@@ -785,21 +794,22 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(14, 18, 38, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--warm-white);
+  background: rgba(23, 21, 47, 0.52);
+  border: 1px solid rgba(244, 155, 194, 0.22);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   pointer-events: auto;
-  transition: background 0.25s ease, transform 0.2s ease;
+  transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
 }
 
 .sound-toggle:hover {
-  background: rgba(34, 42, 78, 0.62);
+  background: rgba(48, 32, 77, 0.72);
+  border-color: rgba(244, 155, 194, 0.38);
 }
 .sound-toggle.on {
-  border-color: rgba(255, 178, 202, 0.5);
-  box-shadow: 0 0 16px rgba(255, 128, 168, 0.25);
+  border-color: rgba(244, 155, 194, 0.48);
+  box-shadow: 0 0 14px rgba(217, 76, 155, 0.24);
 }
 
 /* ============================================================
@@ -896,17 +906,17 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   border-radius: 999px;
   font-size: 0.96rem;
   font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #6d78e8 0%, #8f5ee0 52%, #e0578d 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--warm-white);
+  background: linear-gradient(135deg, var(--rose-pink) 0%, var(--violet) 100%);
+  border: 1px solid rgba(244, 155, 194, 0.38);
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .glow-btn {
-  box-shadow: 0 8px 28px rgba(162, 102, 232, 0.48), 0 0 42px rgba(242, 114, 178, 0.28);
+  box-shadow: 0 8px 24px rgba(118, 81, 181, 0.42), 0 0 28px rgba(217, 76, 155, 0.26);
 }
 
-.btn-primary:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+.btn-primary:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.06); }
 .btn-primary:active { transform: scale(0.97); }
 
 .btn-secondary {
@@ -915,15 +925,16 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   border-radius: 999px;
   font-size: 0.88rem;
   font-weight: 500;
-  color: #f8f5ff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--warm-white);
+  background: rgba(48, 32, 77, 0.52);
+  border: 1px solid rgba(244, 155, 194, 0.34);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: background 0.25s ease, transform 0.2s ease;
+  transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
 }
-.btn-secondary:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+.btn-secondary:hover { background: rgba(74, 48, 114, 0.66); border-color: rgba(244, 155, 194, 0.52); transform: translateY(-1px); }
 
+/* Rose-pink to magenta gradient (used on "I forgive you" & "Okay...") */
 .btn-warm {
   display: inline-flex;
   align-items: center;
@@ -933,43 +944,52 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   border-radius: 999px;
   font-size: 0.96rem;
   font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #ff9640 0%, #f5426c 100%);
-  border: 1px solid rgba(255, 240, 224, 0.35);
+  color: var(--warm-white);
+  background: linear-gradient(135deg, var(--rose-pink) 0%, #B42B7B 100%);
+  border: 1px solid rgba(244, 155, 194, 0.42);
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 .glow-warm {
-  box-shadow: 0 10px 30px rgba(245, 78, 108, 0.48), 0 0 40px rgba(255, 166, 92, 0.28);
+  box-shadow: 0 8px 26px rgba(217, 76, 155, 0.38), 0 0 28px rgba(180, 43, 123, 0.24);
 }
 .btn-warm:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.06); }
 .btn-warm:active { transform: scale(0.97); }
 
+/* Translucent deep-purple glass with soft pink border ("I need a little time") */
 .btn-ghost {
   padding: 12px 24px;
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: rgba(255, 244, 248, 0.9);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: background 0.25s ease, transform 0.2s ease;
+  color: var(--warm-white);
+  background: rgba(48, 32, 77, 0.54);
+  border: 1px solid rgba(244, 155, 194, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(23, 21, 47, 0.36);
+  transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
 }
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+.btn-ghost:hover {
+  background: rgba(74, 48, 114, 0.68);
+  border-color: rgba(244, 155, 194, 0.62);
+  transform: translateY(-1px);
+}
 
 .btn-replay {
   margin-top: 18px;
   padding: 9px 20px;
   border-radius: 999px;
   font-size: 0.84rem;
-  color: rgba(255, 245, 248, 0.88);
-  background: rgba(20, 18, 38, 0.36);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--warm-white);
+  background: rgba(48, 32, 77, 0.50);
+  border: 1px solid rgba(244, 155, 194, 0.30);
   backdrop-filter: blur(8px);
-  transition: background 0.25s ease;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
-.btn-replay:hover { background: rgba(34, 30, 62, 0.56); }
+.btn-replay:hover {
+  background: rgba(74, 48, 114, 0.66);
+  border-color: rgba(244, 155, 194, 0.48);
+}
 
 /* ============================================================
    Scene 2: Glass Confession Card (Single Clickable Card)
@@ -982,13 +1002,13 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   padding: 24px 28px;
   border-radius: 22px;
   background: var(--glass-bg);
-  border: 1px solid rgba(255, 200, 224, 0.26);
+  border: 1px solid rgba(217, 76, 155, 0.34);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow:
-    0 16px 40px rgba(8, 12, 30, 0.42),
-    0 0 26px rgba(255, 118, 166, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 14px 36px rgba(23, 21, 47, 0.48),
+    0 0 18px rgba(217, 76, 155, 0.12),
+    inset 0 1px 0 rgba(248, 237, 245, 0.12);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1003,35 +1023,35 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
 
 .glass-card:hover {
   transform: translateY(-3px) scale(1.012);
-  border-color: rgba(255, 184, 212, 0.56);
+  border-color: rgba(244, 155, 194, 0.50);
   box-shadow:
-    0 20px 46px rgba(8, 12, 30, 0.48),
-    0 0 36px rgba(255, 112, 162, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 18px 42px rgba(23, 21, 47, 0.54),
+    0 0 24px rgba(217, 76, 155, 0.20),
+    inset 0 1px 0 rgba(248, 237, 245, 0.18);
 }
 
 .glass-card:active {
   transform: scale(0.968);
-  border-color: rgba(255, 212, 232, 0.72);
+  border-color: rgba(244, 155, 194, 0.62);
   box-shadow:
-    0 10px 26px rgba(8, 12, 30, 0.38),
-    0 0 42px rgba(255, 122, 174, 0.38);
+    0 10px 26px rgba(23, 21, 47, 0.44),
+    0 0 28px rgba(217, 76, 155, 0.26);
 }
 
 .glass-card.is-switching {
   transform: scale(0.97);
-  border-color: rgba(255, 198, 224, 0.65);
+  border-color: rgba(244, 155, 194, 0.58);
   box-shadow:
-    0 14px 36px rgba(8, 12, 30, 0.4),
-    0 0 44px rgba(255, 122, 174, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    0 14px 34px rgba(23, 21, 47, 0.46),
+    0 0 28px rgba(217, 76, 155, 0.28),
+    inset 0 1px 0 rgba(248, 237, 245, 0.20);
 }
 
 .card-heart {
   flex-shrink: 0;
   font-size: 21px;
-  color: #ff6b93;
-  text-shadow: 0 0 14px rgba(255, 92, 138, 0.72);
+  color: var(--soft-pink);
+  text-shadow: 0 0 10px rgba(217, 76, 155, 0.48);
   transition: transform 0.3s ease;
 }
 
@@ -1042,7 +1062,7 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
 .card-text {
   font-size: clamp(0.96rem, 2.5vw, 1.06rem);
   line-height: 1.62;
-  color: #fcfaff;
+  color: var(--warm-white);
   opacity: 1;
   transform: translateY(0) scale(1);
   transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1068,12 +1088,12 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle, rgba(255, 160, 186, 0.18) 0%, rgba(28, 22, 52, 0.48) 72%);
+  background: radial-gradient(circle, rgba(244, 155, 194, 0.16) 0%, rgba(48, 32, 77, 0.52) 72%);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow:
-    0 14px 40px rgba(20, 12, 36, 0.45),
-    0 0 calc(18px + var(--rose-bloom) * 46px) rgba(255, 102, 146, calc(0.18 + var(--rose-bloom) * 0.56));
+    0 14px 36px rgba(23, 21, 47, 0.48),
+    0 0 calc(14px + var(--rose-bloom) * 28px) rgba(217, 76, 155, calc(0.16 + var(--rose-bloom) * 0.36));
   touch-action: none;
   transition: transform 0.2s ease;
 }
@@ -1091,7 +1111,7 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
 
 .ring-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
+  stroke: rgba(248, 237, 245, 0.16);
   stroke-width: 4;
 }
 
@@ -1102,7 +1122,7 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   stroke-linecap: round;
   stroke-dasharray: 490.09;
   stroke-dashoffset: 490.09;
-  filter: drop-shadow(0 0 8px rgba(255, 94, 140, 0.8));
+  filter: drop-shadow(0 0 6px rgba(217, 76, 155, 0.58));
 }
 
 /* Subtle heartbeat-like glowing pulse behind joined hands */
@@ -1111,7 +1131,7 @@ body[data-scene="7"] .girl-eyes-closed { opacity: 1; }
   width: 122px;
   height: 122px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 140, 178, 0.55) 0%, rgba(255, 198, 220, 0.18) 52%, transparent 74%);
+  background: radial-gradient(circle, rgba(244, 155, 194, 0.48) 0%, rgba(217, 76, 155, 0.18) 52%, transparent 74%);
   opacity: calc(0.12 + var(--rose-bloom) * 0.85);
   transform: scale(calc(0.82 + var(--rose-bloom) * 0.28));
   pointer-events: none;
@@ -1204,17 +1224,17 @@ body[data-scene="3"].rose-bloomed .hands-illustration {
   border-radius: 999px;
   font-size: 0.96rem;
   font-weight: 600;
-  color: #ffffff;
-  background: rgba(142, 108, 224, 0.36);
-  border: 1px solid rgba(255, 220, 238, 0.38);
+  color: var(--warm-white);
+  background: rgba(48, 32, 77, 0.56);
+  border: 1px solid rgba(244, 155, 194, 0.38);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 28px rgba(132, 92, 210, 0.32), 0 0 calc(var(--hug-progress) * 44px) rgba(255, 134, 178, 0.58);
+  box-shadow: 0 8px 24px rgba(23, 21, 47, 0.42), 0 0 calc(var(--hug-progress) * 28px) rgba(217, 76, 155, 0.42);
   touch-action: none;
   transition: transform 0.2s ease, background 0.25s ease;
 }
 
-.hug-hold-btn:active { transform: scale(0.96); background: rgba(188, 102, 184, 0.52); }
+.hug-hold-btn:active { transform: scale(0.96); background: rgba(118, 81, 181, 0.52); }
 
 .hug-emoji {
   font-size: 1.18rem;
@@ -1227,7 +1247,7 @@ body[data-scene="3"].rose-bloomed .hands-illustration {
   width: min(280px, 78vw);
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(248, 237, 245, 0.16);
   overflow: hidden;
 }
 
@@ -1235,8 +1255,8 @@ body[data-scene="3"].rose-bloomed .hands-illustration {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #b89aff 0%, #ff79a8 65%, #ffd29d 100%);
-  box-shadow: 0 0 12px rgba(255, 138, 178, 0.72);
+  background: linear-gradient(90deg, var(--violet) 0%, var(--rose-pink) 60%, var(--soft-pink) 100%);
+  box-shadow: 0 0 10px rgba(217, 76, 155, 0.48);
 }
 
 /* ============================================================
@@ -1431,7 +1451,7 @@ body[data-scene="5"].letter-open .letter-paper {
 .finale-icon {
   font-size: 3rem;
   margin-bottom: 8px;
-  filter: drop-shadow(0 6px 18px rgba(255, 210, 130, 0.45));
+  filter: drop-shadow(0 6px 16px rgba(244, 155, 194, 0.42));
   animation: floatIcon 3.2s ease-in-out infinite;
 }
 
@@ -1465,18 +1485,18 @@ body[data-scene="5"].letter-open .letter-paper {
   border-radius: 26px;
   background: linear-gradient(
     145deg,
-    rgba(32, 22, 62, 0.56) 0%,
-    rgba(66, 28, 76, 0.46) 55%,
-    rgba(28, 22, 58, 0.58) 100%
+    rgba(23, 21, 47, 0.62) 0%,
+    rgba(48, 32, 77, 0.56) 55%,
+    rgba(23, 21, 47, 0.64) 100%
   );
-  border: 1.5px solid rgba(255, 198, 226, 0.38);
+  border: 1px solid rgba(244, 155, 194, 0.34);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow:
-    0 24px 64px rgba(10, 6, 28, 0.62),
-    0 0 42px rgba(236, 72, 153, 0.28),
-    0 0 70px rgba(168, 85, 247, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 22px 54px rgba(15, 12, 34, 0.58),
+    0 0 28px rgba(217, 76, 155, 0.16),
+    0 0 46px rgba(118, 81, 181, 0.18),
+    inset 0 1px 0 rgba(248, 237, 245, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1497,20 +1517,20 @@ body[data-scene="5"].letter-open .letter-paper {
   font-weight: 600;
   font-size: clamp(2.15rem, 6vw, 3rem);
   line-height: 1.12;
-  color: #ffffff;
-  text-shadow: 0 4px 24px rgba(236, 72, 153, 0.45);
+  color: var(--warm-white);
+  text-shadow: 0 4px 18px rgba(217, 76, 155, 0.34);
   margin-bottom: 16px;
 }
 
 .final-card-message {
   font-size: clamp(0.96rem, 2.5vw, 1.06rem);
   line-height: 1.72;
-  color: rgba(250, 240, 255, 0.92);
+  color: rgba(248, 237, 245, 0.90);
   max-width: 400px;
   margin-bottom: 26px;
 }
 
-/* "Text me ♡" direct WhatsApp button — pink/purple gradient, NO WhatsApp logo/icon */
+/* "Text me ♡" direct WhatsApp button — smooth rose-pink-to-violet gradient, NO WhatsApp logo/icon */
 .btn-text-me {
   display: inline-flex;
   align-items: center;
@@ -1521,21 +1541,21 @@ body[data-scene="5"].letter-open .letter-paper {
   font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #ffffff;
-  background: linear-gradient(135deg, #ec4899 0%, #c026d3 52%, #a855f7 100%);
-  border: 1px solid rgba(255, 232, 246, 0.45);
+  color: var(--warm-white);
+  background: linear-gradient(135deg, var(--rose-pink) 0%, #A945A8 52%, var(--violet) 100%);
+  border: 1px solid rgba(244, 155, 194, 0.42);
   box-shadow:
-    0 12px 30px rgba(236, 72, 153, 0.45),
-    0 0 36px rgba(168, 85, 247, 0.34);
+    0 10px 26px rgba(217, 76, 155, 0.36),
+    0 0 26px rgba(118, 81, 181, 0.28);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .btn-text-me:hover {
   transform: translateY(-2.5px) scale(1.045);
-  filter: brightness(1.08);
+  filter: brightness(1.06);
   box-shadow:
-    0 16px 38px rgba(236, 72, 153, 0.58),
-    0 0 50px rgba(168, 85, 247, 0.48);
+    0 14px 32px rgba(217, 76, 155, 0.46),
+    0 0 36px rgba(118, 81, 181, 0.38);
 }
 
 .btn-text-me:active {
